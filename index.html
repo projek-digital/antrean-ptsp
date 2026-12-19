@@ -91,13 +91,32 @@ function showMessage(text) {
   document.getElementById('message').textContent = text;
 }
 
+const busyLokets = new Set();
+
 async function actionQueue(action, loket) {
+  if (action === 'call_next' && busyLokets.has(loket)) {
+    return;
+  }
+
+  if (action === 'call_next') {
+    busyLokets.add(loket);
+    loadData();
+  }
+
   try {
     await api(action, {loket});
     showMessage('Perintah berhasil dijalankan.');
-    loadData();
   } catch(e) {
     showMessage(e.message);
+  } finally {
+    if (action === 'call_next') {
+      setTimeout(() => {
+        busyLokets.delete(loket);
+        loadData();
+      }, 2000);
+    } else {
+      loadData();
+    }
   }
 }
   
@@ -124,7 +143,7 @@ async function loadData() {
           <div class="nomor">${a ? a.nomor : '—'}</div>
           <div class="layanan">${a ? a.layanan : 'Belum ada antrean dipanggil'}</div>
           <div class="actions">
-            <button class="gold next" onclick="actionQueue('call_next',${item.loket})">PANGGIL BERIKUTNYA</button>
+          <button class="gold next" ${busyLokets.has(item.loket) ? 'disabled' : ''} onclick="actionQueue('call_next',${item.loket})">PANGGIL BERIKUTNYA</button>
             <button class="dark" onclick="actionQueue('repeat',${item.loket})">PANGGIL ULANG</button>
             <button class="green" onclick="actionQueue('complete',${item.loket})">SELESAI</button>
             <button class="red" style="grid-column:span 2" onclick="actionQueue('skip',${item.loket})">LEWATI</button>
