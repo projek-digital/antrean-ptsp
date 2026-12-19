@@ -134,42 +134,122 @@ header {
 
 .info-panel {
   display: flex;
-  align-items: center;
-  gap: 17px;
-  min-height: 90px;
+  align-items: stretch;
+  gap: 25px;
+  min-height: 230px;
+  padding: 28px;
+  background: rgba(10,29,55,.88);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
 }
 
 .info-icon {
-  width: 48px;
-  height: 48px;
+  width: 125px;
+  min-width: 125px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  background: rgba(214,184,117,.15);
+  gap: 12px;
+  background: rgba(214,184,117,.18);
   border: 1px solid var(--gold);
-  border-radius: 8px;
+  border-radius: 18px;
   color: var(--gold-light);
-  font-size: 22px;
+  font-size: 48px;
+}
+
+.info-icon span {
+  font-size: 48px;
+}
+
+.info-icon strong {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.info-content {
+  flex: 1;
+  min-width: 0;
+  border-left: 2px solid var(--gold);
+  padding-left: 28px;
 }
 
 .info-panel h2 {
   color: var(--gold-light);
-  font-size: 17px;
-  margin: 0 0 9px;
+  font-size: 25px;
+  margin: 0 0 18px;
 }
 
 .info-panel p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
+  margin: 0 0 13px;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.info-line span {
+  font-size: 23px;
+  min-width: 28px;
+}
+
+.smile-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: rgba(214,184,117,.15);
+  color: var(--gold-light);
+  font-weight: 700;
+  font-style: italic;
 }
 
 #message {
-  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: 1px solid #43b98a;
+  border-radius: 30px;
+  background: rgba(40,118,92,.3);
+  color: #b9f5d9;
   font-size: 13px;
-  margin-top: 7px;
-  min-height: 16px;
+  min-height: 0;
+}
+
+#message:empty {
+  display: none;
+}
+
+@media(max-width:700px) {
+  .info-panel {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .info-icon {
+    width: 100%;
+    min-width: 0;
+    height: 75px;
+  }
+
+  .info-content {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .info-panel h2 {
+    font-size: 20px;
+  }
 }
 
 /* DASHBOARD HEADING */
@@ -514,16 +594,33 @@ footer span {
 </header>
 
 <div class="jawa-line"></div>
-
 <div class="panel info-panel">
-  <div class="info-icon">i</div>
-  <div>
+
+  <div class="info-icon">
+    <span>🎟️</span>
+    <strong>ANTREAN PTSP</strong>
+  </div>
+
+  <div class="info-content">
     <h2>INFORMASI ANTREAN</h2>
-    <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
-    <p>Apabila beberapa loket memanggil antrean secara bersamaan, sistem akan mengatur pemutaran suara secara bergantian agar tidak saling bertumpuk.</p>
-    <p>Jangan lupa tersenyum, karena pelayanan yang baik dimulai dari keramahan 😊</p>
+
+    <div class="info-line">
+      <span>🎫</span>
+      <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
+    </div>
+
+    <div class="info-line">
+      <span>🔊</span>
+      <p>Apabila beberapa loket memanggil antrean secara bersamaan, sistem akan mengatur pemutaran suara secara bergantian agar tidak saling bertumpuk.</p>
+    </div>
+
+    <div class="smile-note">
+      😊 Jangan lupa tersenyum, karena pelayanan yang baik dimulai dari keramahan.
+    </div>
+
     <div id="message"></div>
   </div>
+
 </div>
 
 <div class="dashboard-heading">
