@@ -1,146 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitor Antrean PTSP</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101c35;color:white;font-family:Arial,sans-serif;padding:25px}
-.container{max-width:1200px;margin:auto}
-header{text-align:center;margin-bottom:25px}
-header img{width:70px;height:70px;object-fit:contain}
-h1{margin:10px 0 5px;font-size:30px}
-.sub{color:#d6b875}
-.clock{font-size:22px;margin-top:15px}
-.lokets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
-.card{background:#1a2a48;border:1px solid #455675;border-radius:15px;padding:25px;text-align:center}
-.card h2{color:#d6b875;margin:0 0 20px;font-size:20px}
-.number{font-size:55px;font-weight:bold;min-height:65px}
-.service{color:#cbd3df;margin-top:12px;font-size:15px}
-.bottom{display:grid;grid-template-columns:2fr 1fr;gap:18px}
-.panel{background:#1a2a48;border-radius:15px;padding:22px}
-.panel h2{color:#d6b875;margin-top:0}
-.waiting{display:flex;flex-wrap:wrap;gap:10px}
-.ticket{background:#304361;padding:13px 18px;border-radius:8px;font-size:20px;font-weight:bold;color:#d6b875}
-.current-number{
-  font-size:90px;
-  font-weight:bold;
-  color:#d6b875;
-  text-align:center;
-  padding:20px;
-  margin-top:15px;
+* {
+  box-sizing: border-box;
 }
-button{background:#d6b875;color:#101c35;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:15px}
-footer{text-align:center;color:#8996aa;font-size:12px;margin-top:30px}
-@media(max-width:750px){.lokets{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}h1{font-size:23px}}
+
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #101c35;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+h1 {
+  margin: 10px 0 5px;
+  font-size: 30px;
+}
+
+.sub {
+  color: #d6b875;
+}
+
+.clock {
+  color: #d6b875;
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.lokets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card, .panel {
+  background: #1a2a48;
+  border: 1px solid #344563;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+}
+
+.card h2, .panel h2 {
+  color: #d6b875;
+}
+
+.number {
+  font-size: 48px;
+  font-weight: bold;
+  color: #d6b875;
+  margin: 20px 0;
+}
+
+.service {
+  color: #c6cfdd;
+  font-size: 14px;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.current-number {
+  font-size: 90px;
+  font-weight: bold;
+  color: #d6b875;
+  text-align: center;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.rules {
+  text-align: left;
+  padding-left: 25px;
+  margin-top: 18px;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.rules li {
+  margin-bottom: 12px;
+}
+
+button {
+  background: #d6b875;
+  color: #101c35;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #8996aa;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+@media(max-width:750px) {
+  .lokets {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .current-number {
+    font-size: 65px;
+  }
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
-<img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
-<h1>ANTREAN PTSP</h1>
-<div class="sub">RUTAN KELAS I SURAKARTA</div>
-<div class="clock" id="clock">00:00:00</div>
-<button onclick="activateSound()">AKTIFKAN SUARA</button>
+  <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+  <h1>PTSP RUTAN KELAS I SURAKARTA</h1>
+  <div class="sub">Sistem Informasi Antrean Pelayanan</div>
+  <div class="clock" id="clock"></div>
+  <button onclick="enableSound()">AKTIFKAN SUARA</button>
 </header>
 
 <div class="lokets" id="lokets">
-<div class="card"><h2>LOKET 1</h2><div class="number">—</div></div>
-<div class="card"><h2>LOKET 2</h2><div class="number">—</div></div>
-<div class="card"><h2>LOKET 3</h2><div class="number">—</div></div>
+  <div class="card">Memuat data...</div>
 </div>
 
 <div class="bottom">
-<div class="panel">
-<h2>ANTREAN SELANJUTNYA</h2>
-<div class="waiting" id="waiting">Belum ada antrean</div>
+
+  <div class="panel">
+    <h2>TATA TERTIB KUNJUNGAN</h2>
+    <ul class="rules">
+      <li>Wajib menyiapkan identitas diri asli.</li>
+      <li>Berpakaian sopan dan rapi.</li>
+      <li>Maksimal 5 orang dalam satu kali kunjungan.</li>
+      <li>Tidak membawa barang-barang yang dilarang.</li>
+      <li>Siapkan surat izin kunjungan bagi yang memerlukan.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>ANTREAN SAAT INI</h2>
+    <div class="current-number" id="currentNumber">—</div>
+  </div>
+
 </div>
-<div class="panel">
-<h2>ANTREAN SAAT INI</h2>
-<div class="current-number" id="currentNumber">—</div>
-</div>
-</div>
+
 <footer>PTSP · Rutan Kelas I Surakarta</footer>
 </div>
 
 <script>
-let soundEnabled=false;
-let lastCalls={1:null,2:null,3:null};
-let audioContext;
+let soundEnabled = false;
+let lastCalls = {};
 
-function updateClock(){
- document.getElementById('clock').textContent=
- new Date().toLocaleTimeString('id-ID');
-}
-setInterval(updateClock,1000);
-updateClock();
+function enableSound() {
+  soundEnabled = true;
 
-function activateSound(){
- soundEnabled=true;
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance('Suara antrean PTSP telah aktif.');
- msg.lang='id-ID';
- speechSynthesis.speak(msg);
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance("Suara antrean aktif");
+    speech.lang = "id-ID";
+    speechSynthesis.speak(speech);
+  }
 }
 
-function announce(number,loket){
- if(!soundEnabled)return;
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(
-  'Nomor antrean '+number+', silakan menuju loket '+loket
- );
- msg.lang='id-ID';
- msg.rate=1;
- msg.pitch=1;
- speechSynthesis.speak(msg);
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
 }
 
-async function loadMonitor(){
- try{
-  const response=await fetch('/api/antrean');
-  const data=await response.json();
-  if(!response.ok)throw new Error('Gagal memuat data');
+async function loadMonitor() {
+  try {
+    const response = await fetch("/api/antrean", {
+      cache: "no-store"
+    });
 
-  document.getElementById('lokets').innerHTML=data.lokets.map(item=>{
-   const a=item.antrean;
-   if(a){
-    const signature=a.id+'-'+a.called_at;
-    if(lastCalls[item.loket]!==null&&lastCalls[item.loket]!==signature){
-     announce(a.nomor,item.loket);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Gagal memuat antrean");
     }
-    lastCalls[item.loket]=signature;
-   }else{
-    lastCalls[item.loket]=null;
-   }
 
-   return `
-    <div class="card">
-     <h2>LOKET ${item.loket}</h2>
-     <div class="number">${a?a.nomor:'—'}</div>
-     <div class="service">${a?a.layanan:'Menunggu panggilan'}</div>
-    </div>`;
-  }).join('');
+    document.getElementById("lokets").innerHTML =
+      data.lokets.map(item => {
+        const a = item.antrean;
 
-  const activeQueues = data.lokets
-  .map(item => item.antrean)
-  .filter(a => a !== null);
+        return `
+          <div class="card">
+            <h2>LOKET ${item.loket}</h2>
+            <div class="number">${a ? a.nomor : "—"}</div>
+            <div class="service">
+              ${a ? a.layanan : "Menunggu panggilan"}
+            </div>
+          </div>
+        `;
+      }).join("");
 
-const latestQueue = activeQueues.sort((a, b) => {
-  return Number(b.nomor.replace('A-', '')) -
-         Number(a.nomor.replace('A-', ''));
-})[0];
+    const activeQueues = data.lokets
+      .map(item => item.antrean)
+      .filter(a => a !== null);
 
-document.getElementById('currentNumber').textContent =
-  latestQueue ? latestQueue.nomor : '—';
- }catch(error){
-  console.error(error);
- }
+    const latestQueue = activeQueues.sort((a, b) => {
+      return Number(b.nomor.replace("A-", "")) -
+             Number(a.nomor.replace("A-", ""));
+    })[0];
+
+    document.getElementById("currentNumber").textContent =
+      latestQueue ? latestQueue.nomor : "—";
+
+    if (soundEnabled) {
+      data.lokets.forEach(item => {
+        const a = item.antrean;
+        const loket = item.loket;
+
+        if (a && lastCalls[loket] !== a.called_at) {
+          lastCalls[loket] = a.called_at;
+
+          const speech = new SpeechSynthesisUtterance(
+            "Nomor antrean " + a.nomor.replace("-", " ") +
+            ", silakan menuju loket " + loket
+          );
+
+          speech.lang = "id-ID";
+          speechSynthesis.speak(speech);
+        }
+
+        if (!a) {
+          lastCalls[loket] = null;
+        }
+      });
+    }
+
+  } catch (error) {
+    console.error(error);
+  }
 }
+
+updateClock();
+setInterval(updateClock, 1000);
 
 loadMonitor();
-setInterval(loadMonitor,1500);
+setInterval(loadMonitor, 1500);
 </script>
+
 </body>
 </html>
