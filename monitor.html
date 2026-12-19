@@ -23,7 +23,14 @@ h1{margin:10px 0 5px;font-size:30px}
 .panel h2{color:#d6b875;margin-top:0}
 .waiting{display:flex;flex-wrap:wrap;gap:10px}
 .ticket{background:#304361;padding:13px 18px;border-radius:8px;font-size:20px;font-weight:bold;color:#d6b875}
-.total{font-size:40px;font-weight:bold}
+.current-number{
+  font-size:90px;
+  font-weight:bold;
+  color:#d6b875;
+  text-align:center;
+  padding:20px;
+  margin-top:15px;
+}
 button{background:#d6b875;color:#101c35;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:15px}
 footer{text-align:center;color:#8996aa;font-size:12px;margin-top:30px}
 @media(max-width:750px){.lokets{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}h1{font-size:23px}}
@@ -51,8 +58,8 @@ footer{text-align:center;color:#8996aa;font-size:12px;margin-top:30px}
 <div class="waiting" id="waiting">Belum ada antrean</div>
 </div>
 <div class="panel">
-<h2>ANTREAN MENUNGGU</h2>
-<div class="total" id="total">0</div>
+<h2>ANTREAN SAAT INI</h2>
+<div class="current-number" id="currentNumber">—</div>
 </div>
 </div>
 <footer>PTSP · Rutan Kelas I Surakarta</footer>
@@ -116,11 +123,17 @@ async function loadMonitor(){
     </div>`;
   }).join('');
 
-  document.getElementById('waiting').innerHTML=data.waiting.length
-   ?data.waiting.map(a=>`<span class="ticket">${a.nomor}</span>`).join('')
-   :'Belum ada antrean';
+  const activeQueues = data.lokets
+  .map(item => item.antrean)
+  .filter(a => a !== null);
 
-  document.getElementById('total').textContent=data.totalWaiting;
+const latestQueue = activeQueues.sort((a, b) => {
+  return Number(b.nomor.replace('A-', '')) -
+         Number(a.nomor.replace('A-', ''));
+})[0];
+
+document.getElementById('currentNumber').textContent =
+  latestQueue ? latestQueue.nomor : '—';
  }catch(error){
   console.error(error);
  }
