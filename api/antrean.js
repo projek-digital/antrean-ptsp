@@ -29,6 +29,7 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === "GET") {
+      res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
       const rows = await db("?select=*&order=id.asc");
       const waiting = rows.filter(r => r.status === "Menunggu");
       const called = rows
