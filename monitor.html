@@ -162,6 +162,30 @@ h1 {
 .rules li {
   margin-bottom: 10px;
 }
+  /* SLIDESHOW INFORMASI */
+.slideshow-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.slideshow-panel img {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.slide-indicator {
+  color: #f0cc78;
+  font-size: 13px;
+  margin-top: 8px;
+}
 button {
   background: #d6b875;
   color: #101c35;
@@ -224,22 +248,25 @@ footer {
 
 <div class="bottom">
 
-  <div class="panel">
-    <h2>TATA TERTIB KUNJUNGAN</h2>
-    <ul class="rules">
-      <li>Wajib menyiapkan identitas diri asli.</li>
-      <li>Berpakaian sopan dan rapi.</li>
-      <li>Maksimal 5 orang dalam satu kali kunjungan.</li>
-      <li>Tidak membawa barang-barang yang dilarang.</li>
-      <li>Siapkan surat izin kunjungan bagi yang memerlukan.</li>
-    </ul>
+  <!-- SLIDESHOW INFORMASI -->
+  <div class="panel slideshow-panel">
+    <h2 id="slideTitle">ALUR LAYANAN KUNJUNGAN</h2>
+
+    <img id="slideImage"
+         src="/Alur%20Layanan.png"
+         alt="Informasi layanan kunjungan">
+
+    <div class="slide-indicator" id="slideIndicator">
+      1 / 4
+    </div>
   </div>
 
+  <!-- ANTREAN SAAT INI -->
   <div class="panel">
     <h2>ANTREAN SAAT INI</h2>
     <div class="current-number" id="currentNumber">—</div>
   </div>
-
+  
 </div>
 
 <footer>PTSP · Rutan Kelas I Surakarta</footer>
@@ -376,6 +403,41 @@ if (soundEnabled && !isAnnouncing) {
     console.error(error);
   }
 }
+
+const slides = [
+  {
+    title: "ALUR LAYANAN KUNJUNGAN",
+    image: "/Alur%20Layanan.png"
+  },
+  {
+    title: "TATA TERTIB KUNJUNGAN",
+    image: "/Tata%20Tertib.png"
+  },
+  {
+    title: "JADWAL KUNJUNGAN",
+    image: "/Jadwal.png"
+  },
+  {
+    title: "PERSYARATAN KUNJUNGAN",
+    image: "/Persyaratan.png"
+  }
+];
+
+let currentSlide = 0;
+
+function showSlide() {
+  const slide = slides[currentSlide];
+
+  document.getElementById("slideTitle").textContent = slide.title;
+  document.getElementById("slideImage").src = slide.image;
+  document.getElementById("slideIndicator").textContent =
+    (currentSlide + 1) + " / " + slides.length;
+
+  currentSlide = (currentSlide + 1) % slides.length;
+}
+
+showSlide();
+setInterval(showSlide, 8000);
 
 updateClock();
 setInterval(updateClock, 1000);
