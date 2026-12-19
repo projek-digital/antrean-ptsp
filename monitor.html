@@ -27,30 +27,37 @@ body {
 }
 
 header {
+  position: relative;
   text-align: center;
   margin-bottom: 18px;
 }
 
 header img {
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
 
 h1 {
-  margin: 5px 0 5px;
+  margin: 2px 0 5px;
   font-size: 28px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
+
 .sub {
   color: #d6b875;
+  font-size: 17px;
 }
 
 .clock {
+  position: absolute;
+  top: 20px;
+  right: 25px;
   color: #d6b875;
-  margin-top: 12px;
-  font-size: 18px;
+  font-size: 16px;
+  margin: 0;
+  text-align: right;
 }
 
 .lokets {
@@ -160,8 +167,8 @@ footer {
 
 <header>
   <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
-  <h1>PTSP RUTAN KELAS I SURAKARTA</h1>
-  <div class="sub">Sistem Informasi Antrean Pelayanan</div>
+  <h1>PELAYANAN TERPADU SATU PINTU</h1>
+  <div class="sub">RUTAN KELAS I SURAKARTA</div>
   <div class="clock" id="clock"></div>
   <button onclick="enableSound()">AKTIFKAN SUARA</button>
 </header>
