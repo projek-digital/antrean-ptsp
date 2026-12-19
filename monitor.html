@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Antrean PTSP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101c35;color:white;font-family:Arial,sans-serif;padding:25px}
+.container{max-width:1200px;margin:auto}
+header{text-align:center;margin-bottom:25px}
+header img{width:70px;height:70px;object-fit:contain}
+h1{margin:10px 0 5px;font-size:30px}
+.sub{color:#d6b875}
+.clock{font-size:22px;margin-top:15px}
+.lokets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}
+.card{background:#1a2a48;border:1px solid #455675;border-radius:15px;padding:25px;text-align:center}
+.card h2{color:#d6b875;margin:0 0 20px;font-size:20px}
+.number{font-size:55px;font-weight:bold;min-height:65px}
+.service{color:#cbd3df;margin-top:12px;font-size:15px}
+.bottom{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.panel{background:#1a2a48;border-radius:15px;padding:22px}
+.panel h2{color:#d6b875;margin-top:0}
+.waiting{display:flex;flex-wrap:wrap;gap:10px}
+.ticket{background:#304361;padding:13px 18px;border-radius:8px;font-size:20px;font-weight:bold;color:#d6b875}
+.total{font-size:40px;font-weight:bold}
+button{background:#d6b875;color:#101c35;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:15px}
+footer{text-align:center;color:#8996aa;font-size:12px;margin-top:30px}
+@media(max-width:750px){.lokets{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+<h1>ANTREAN PTSP</h1>
+<div class="sub">RUTAN KELAS I SURAKARTA</div>
+<div class="clock" id="clock">00:00:00</div>
+<button onclick="activateSound()">AKTIFKAN SUARA</button>
+</header>
+
+<div class="lokets" id="lokets">
+<div class="card"><h2>LOKET 1</h2><div class="number">—</div></div>
+<div class="card"><h2>LOKET 2</h2><div class="number">—</div></div>
+<div class="card"><h2>LOKET 3</h2><div class="number">—</div></div>
+</div>
+
+<div class="bottom">
+<div class="panel">
+<h2>ANTREAN SELANJUTNYA</h2>
+<div class="waiting" id="waiting">Belum ada antrean</div>
+</div>
+<div class="panel">
+<h2>ANTREAN MENUNGGU</h2>
+<div class="total" id="total">0</div>
+</div>
+</div>
+<footer>PTSP · Rutan Kelas I Surakarta</footer>
+</div>
+
+<script>
+let soundEnabled=false;
+let lastCalls={1:null,2:null,3:null};
+let audioContext;
+
+function updateClock(){
+ document.getElementById('clock').textContent=
+ new Date().toLocaleTimeString('id-ID');
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function activateSound(){
+ soundEnabled=true;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance('Suara antrean PTSP telah aktif.');
+ msg.lang='id-ID';
+ speechSynthesis.speak(msg);
+}
+
+function announce(number,loket){
+ if(!soundEnabled)return;
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(
+  'Nomor antrean '+number+', silakan menuju loket '+loket
+ );
+ msg.lang='id-ID';
+ msg.rate=1;
+ msg.pitch=1;
+ speechSynthesis.speak(msg);
+}
+
+async function loadMonitor(){
+ try{
+  const response=await fetch('/api/antrean');
+  const data=await response.json();
+  if(!response.ok)throw new Error('Gagal memuat data');
+
+  document.getElementById('lokets').innerHTML=data.lokets.map(item=>{
+   const a=item.antrean;
+   if(a){
+    const signature=a.id+'-'+a.called_at;
+    if(lastCalls[item.loket]!==null&&lastCalls[item.loket]!==signature){
+     announce(a.nomor,item.loket);
+    }
+    lastCalls[item.loket]=signature;
+   }else{
+    lastCalls[item.loket]=null;
+   }
+
+   return `
+    <div class="card">
+     <h2>LOKET ${item.loket}</h2>
+     <div class="number">${a?a.nomor:'—'}</div>
+     <div class="service">${a?a.layanan:'Menunggu panggilan'}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('waiting').innerHTML=data.waiting.length
+   ?data.waiting.map(a=>`<span class="ticket">${a.nomor}</span>`).join('')
+   :'Belum ada antrean';
+
+  document.getElementById('total').textContent=data.totalWaiting;
+ }catch(error){
+  console.error(error);
+ }
+}
+
+loadMonitor();
+setInterval(loadMonitor,1500);
+</script>
+</body>
+</html>
