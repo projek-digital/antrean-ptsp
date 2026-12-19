@@ -256,14 +256,18 @@ async function loadMonitor() {
     document.getElementById("currentNumber").textContent =
       latestQueue ? latestQueue.nomor : "—";
 
-    if (soundEnabled) {
-      data.lokets.forEach(item => {
-        const a = item.antrean;
-        const loket = item.loket;
+   if (soundEnabled) {
+  data.lokets.forEach(item => {
+    const a = item.antrean;
+    const loket = item.loket;
 
-        if (a && lastCalls[loket] !== a.called_at) {
-          lastCalls[loket] = a.called_at;
+    if (a && lastCalls[loket] !== a.called_at) {
+      lastCalls[loket] = a.called_at;
 
+      const bell = new Audio("/bel-antrean.mp3");
+
+      bell.play().then(() => {
+        bell.onended = function () {
           const speech = new SpeechSynthesisUtterance(
             "Nomor antrean " + a.nomor.replace("-", " ") +
             ", silakan menuju loket " + loket
@@ -271,14 +275,17 @@ async function loadMonitor() {
 
           speech.lang = "id-ID";
           speechSynthesis.speak(speech);
-        }
-
-        if (!a) {
-          lastCalls[loket] = null;
-        }
+        };
+      }).catch(error => {
+        console.log("Bel gagal diputar:", error);
       });
     }
 
+    if (!a) {
+      lastCalls[loket] = null;
+    }
+  });
+}
   } catch (error) {
     console.error(error);
   }
