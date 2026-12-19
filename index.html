@@ -91,12 +91,14 @@ function showMessage(text) {
   document.getElementById('message').textContent = text;
 }
 
-async function createQueue() {
+async function actionQueue(action, loket) {
   try {
-    const result = await api('create');
-    showMessage('Nomor antrean berhasil dibuat: ' + result.antrean.nomor);
+    await api(action, {loket});
+    showMessage('Perintah berhasil dijalankan.');
     loadData();
-  } catch(e) { showMessage(e.message); }
+  } catch(e) {
+    showMessage(e.message);
+  }
 }
   
 async function resetQueue() {
