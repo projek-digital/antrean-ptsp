@@ -91,11 +91,18 @@ export default async function handler(req, res) {
     );
 
     if (action === "call_next") {
-      if (current.length) {
-        return res.status(409).json({
-          error: "Selesaikan antrean yang sedang dipanggil terlebih dahulu."
-        });
+  if (current.length) {
+    await db(
+      `?id=eq.${current[0].id}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          status: "Selesai",
+          completed_at: new Date().toISOString()
+        })
       }
+    );
+  }
 
       const waiting = await db(
         "?select=id,nomor,layanan&status=eq.Menunggu&order=id.asc&limit=1"
