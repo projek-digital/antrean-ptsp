@@ -59,15 +59,21 @@ h1 {
 }
 
 .card, .panel {
-  background: #1a2a48;
-  border: 1px solid #344563;
-  border-radius: 14px;
-  padding: 22px;
+  background: rgba(12, 25, 49, 0.78);
+  border: 1px solid rgba(214, 184, 117, 0.75);
+  border-radius: 18px;
+  padding: 24px;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card h2, .panel h2 {
-  color: #d6b875;
+  color: #f0cc78;
+  letter-spacing: 1.5px;
+  font-size: 21px;
+  margin-top: 5px;
 }
 
 .number {
