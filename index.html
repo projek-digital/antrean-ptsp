@@ -253,22 +253,24 @@ button:disabled {
 
 .loket {
   position: relative;
-  background: rgba(16,31,53,.96);
-  border: 1px solid rgba(214,184,117,.65);
-  border-radius: 10px;
-  padding: 23px 18px 20px;
+  background: rgba(16,31,53,.78);
+  border: 1px solid rgba(214,184,117,.55);
+  border-radius: 24px;
+  padding: 25px 20px 22px;
   text-align: center;
-  box-shadow: 0 7px 20px rgba(0,0,0,.25);
+  box-shadow: 0 8px 25px rgba(0,0,0,.20);
+  overflow: hidden;
 }
 
 .loket::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 18px;
   left: 0;
   width: 4px;
-  height: 100%;
+  height: calc(100% - 36px);
   background: var(--gold);
+  border-radius: 0 5px 5px 0;
   opacity: .8;
 }
 
