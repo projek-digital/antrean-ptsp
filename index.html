@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antrean PTSP Rutan Surakarta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px;font-family:Arial,sans-serif;background:#101c35;color:white}
+.container{max-width:1150px;margin:auto}
+header{text-align:center;margin-bottom:30px}
+header img{width:75px;height:75px;object-fit:contain}
+h1{font-size:25px;margin:12px 0 6px}
+.subtitle{color:#d6b875}
+.status{display:inline-block;margin-top:15px;padding:8px 15px;border:1px solid #d6b875;border-radius:20px;color:#d6b875;font-size:12px}
+h2{font-size:20px;margin:25px 0 15px}
+.panel{background:#1a2a48;border:1px solid #344563;border-radius:14px;padding:22px;margin-bottom:20px}
+button{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.gold{background:#d6b875;color:#101c35}
+.dark{background:#304361;color:white}
+.red{background:#a94343;color:white}
+.green{background:#27765a;color:white}
+.create{width:100%;font-size:16px;padding:16px;margin-top:8px}
+.lokets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.loket{background:#1a2a48;border:1px solid #344563;border-radius:14px;padding:20px;text-align:center}
+.loket h3{color:#d6b875;margin:0 0 20px}
+.nomor{font-size:35px;font-weight:bold;margin:18px 0}
+.layanan{font-size:13px;color:#c6cfdd;min-height:32px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.actions button{font-size:12px}
+.actions .next{grid-column:span 2}
+.waiting{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ticket{background:#304361;padding:12px 16px;border-radius:8px;font-weight:bold;color:#d6b875}
+#message{margin-top:12px;color:#d6b875;min-height:20px}
+footer{text-align:center;color:#8794a9;font-size:12px;margin-top:35px}
+@media(max-width:750px){.lokets{grid-template-columns:1fr}body{padding:15px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+<h1>PTSP RUTAN KELAS I SURAKARTA</h1>
+<div class="subtitle">Sistem Manajemen Antrean Pelayanan</div>
+<div class="status">● SISTEM OPERATOR</div>
+</header>
+
+<div class="panel">
+<h2>Tambah Antrean</h2>
+<p>Tekan tombol untuk membuat nomor antrean digital secara otomatis.</p>
+<button class="gold create" onclick="createQueue()">+ TAMBAH ANTREAN</button>
+<div id="message"></div>
+</div>
+
+<h2>DASHBOARD OPERATOR</h2>
+<div class="lokets" id="lokets"></div>
+
+<div class="panel">
+<h2>Daftar Antrean Menunggu</h2>
+<div class="waiting" id="waiting">Memuat antrean...</div>
+<p id="total"></p>
+</div>
+
+<div style="text-align:right">
+<button class="red" onclick="resetQueue()">RESET ANTREAN</button>
+</div>
+
+<footer>PTSP · Rutan Kelas I Surakarta</footer>
+</div>
+
+<script>
+async function api(action, extra={}) {
+  const response = await fetch('/api/antrean', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({action,...extra})
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Terjadi kesalahan.');
+  return data;
+}
+
+function showMessage(text) {
+  document.getElementById('message').textContent = text;
+}
+
+async function createQueue() {
+  try {
+    const result = await api('create');
+    showMessage('Nomor antrean berhasil dibuat: ' + result.antrean.nomor);
+    loadData();
+  } catch(e) { showMessage(e.message); }
+}
+
+async function actionQueue(action, loket) {
+  try {
+    await api(action, {loket});
+    showMessage('Perintah berhasil dijalankan.');
+    loadData();
+  } catch(e) { showMessage(e.message); }
+}
+
+async function resetQueue() {
+  if (!confirm('Yakin ingin menghapus seluruh antrean hari ini?')) return;
+  try {
+    await api('reset');
+    showMessage('Antrean berhasil direset.');
+    loadData();
+  } catch(e) { showMessage(e.message); }
+}
+
+async function loadData() {
+  try {
+    const response = await fetch('/api/antrean');
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Gagal memuat data.');
+
+    document.getElementById('lokets').innerHTML = data.lokets.map(item => {
+      const a = item.antrean;
+      return `
+        <div class="loket">
+          <h3>LOKET ${item.loket}</h3>
+          <div class="nomor">${a ? a.nomor : '—'}</div>
+          <div class="layanan">${a ? a.layanan : 'Belum ada antrean dipanggil'}</div>
+          <div class="actions">
+            <button class="gold next" onclick="actionQueue('call_next',${item.loket})">PANGGIL BERIKUTNYA</button>
+            <button class="dark" onclick="actionQueue('repeat',${item.loket})">PANGGIL ULANG</button>
+            <button class="green" onclick="actionQueue('complete',${item.loket})">SELESAI</button>
+            <button class="red" style="grid-column:span 2" onclick="actionQueue('skip',${item.loket})">LEWATI</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('waiting').innerHTML = data.waiting.length
+      ? data.waiting.map(a => `<span class="ticket">${a.nomor}</span>`).join('')
+      : 'Tidak ada antrean menunggu';
+
+    document.getElementById('total').textContent =
+      'Total antrean menunggu: ' + data.totalWaiting;
+  } catch(e) {
+    showMessage(e.message);
+  }
+}
+
+loadData();
+setInterval(loadData, 3000);
+</script>
+</body>
+</html>
