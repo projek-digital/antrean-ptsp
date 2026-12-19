@@ -57,11 +57,10 @@ footer{text-align:center;color:#8794a9;font-size:12px;margin-top:35px}
 <div class="lokets" id="lokets"></div>
 
 <div class="panel">
-<h2>Daftar Antrean Menunggu</h2>
-<div class="waiting" id="waiting">Memuat antrean...</div>
-<p id="total"></p>
+  <h2>ANTREAN SAAT INI</h2>
+  <div class="waiting" id="currentQueue">Memuat antrean...</div>
 </div>
-
+  
 <div style="text-align:right">
 <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
 </div>
@@ -132,12 +131,18 @@ async function loadData() {
         </div>`;
     }).join('');
 
-    document.getElementById('waiting').innerHTML = data.waiting.length
-      ? data.waiting.map(a => `<span class="ticket">${a.nomor}</span>`).join('')
-      : 'Tidak ada antrean menunggu';
+   const activeQueues = data.lokets
+  .map(item => item.antrean)
+  .filter(a => a !== null);
 
-    document.getElementById('total').textContent =
-      'Total antrean menunggu: ' + data.totalWaiting;
+const latestQueue = activeQueues.sort((a, b) => {
+  return Number(b.nomor.replace('A-', '')) -
+         Number(a.nomor.replace('A-', ''));
+})[0];
+
+document.getElementById('currentQueue').innerHTML = latestQueue
+  ? `<span class="ticket">${latestQueue.nomor}</span>`
+  : 'Belum ada antrean yang dipanggil';
   } catch(e) {
     showMessage(e.message);
   }
