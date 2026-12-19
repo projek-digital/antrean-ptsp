@@ -28,20 +28,21 @@ body {
 
 header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 18px;
 }
 
 header img {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
+  margin-bottom: 4px;
 }
 
 h1 {
-  margin: 10px 0 5px;
-  font-size: 30px;
+  margin: 5px 0 5px;
+  font-size: 28px;
+  letter-spacing: 0.5px;
 }
-
 .sub {
   color: #d6b875;
 }
@@ -59,28 +60,28 @@ h1 {
 }
 
 .card, .panel {
-  background: rgba(12, 25, 49, 0.78);
+  background: rgba(12, 25, 49, 0.82);
   border: 1px solid rgba(214, 184, 117, 0.75);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 20px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(8px);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card h2, .panel h2 {
   color: #f0cc78;
   letter-spacing: 1.5px;
-  font-size: 21px;
-  margin-top: 5px;
+  font-size: 20px;
+  margin: 4px 0 10px;
 }
 
 .number {
-  font-size: 90px;
+  font-size: 82px;
   font-weight: bold;
   color: #d6b875;
-  margin: 20px 0;
+  margin: 12px 0;
+  line-height: 1.1;
 }
 
 .service {
@@ -92,11 +93,12 @@ h1 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  margin-top: 22px;
+  margin-top: 18px;
+  align-items: stretch;
 }
-
+  
 .current-number {
-  font-size: 200px;
+  font-size: 180px;
   font-weight: bold;
   color: #d6b875;
   text-align: center;
@@ -106,16 +108,16 @@ h1 {
 
 .rules {
   text-align: left;
-  padding-left: 25px;
-  margin-top: 18px;
-  line-height: 1.8;
-  font-size: 18px;
+  padding-left: 22px;
+  margin-top: 12px;
+  line-height: 1.6;
+  font-size: 16px;
 }
 
 .rules li {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
-
+  
 button {
   background: #d6b875;
   color: #101c35;
@@ -129,11 +131,11 @@ button {
 
 footer {
   text-align: center;
-  color: #8996aa;
-  font-size: 12px;
-  margin-top: 30px;
+  color: #aab4c5;
+  font-size: 11px;
+  margin-top: 18px;
+  padding-bottom: 5px;
 }
-
 @media(max-width:750px) {
   .lokets {
     grid-template-columns: 1fr;
