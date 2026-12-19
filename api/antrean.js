@@ -53,9 +53,23 @@ export default async function handler(req, res) {
     const { action, loket } = req.body || {};
 
     if (action === "reset") {
-      await db("?id=not.is.null", { method: "DELETE" });
-      return res.status(200).json({ success: true });
+  await db("?id=not.is.null", { method: "DELETE" });
+
+  await fetch(
+    URL.replace(/\/$/, "") + "/rest/v1/rpc/reset_nomor_antrean",
+    {
+      method: "POST",
+      headers: {
+        apikey: KEY,
+        Authorization: `Bearer ${KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
     }
+  );
+
+  return res.status(200).json({ success: true });
+}
 
     if (action === "create") {
       const response = await fetch(
