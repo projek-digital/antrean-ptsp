@@ -188,6 +188,7 @@ footer {
 let soundEnabled = false;
 let lastCalls = {};
 let bellAudio;
+let isAnnouncing = false;
 
 function enableSound() {
   soundEnabled = true;
@@ -263,25 +264,26 @@ async function loadMonitor() {
     document.getElementById("currentNumber").textContent =
       latestQueue ? latestQueue.nomor : "—";
 
-if (soundEnabled) {
-  for (const item of data.lokets) {
+if (soundEnabled && !isAnnouncing) {
+  const newCall = data.lokets.find(item => {
     const a = item.antrean;
-    const loket = item.loket;
+    return a && lastCalls[item.loket] !== a.called_at;
+  });
 
-    if (a && lastCalls[loket] !== a.called_at) {
-      lastCalls[loket] = a.called_at;
+  if (newCall) {
+    const a = newCall.antrean;
+    const loket = newCall.loket;
 
-      try {
-        bellAudio.currentTime = 0;
+    lastCalls[loket] = a.called_at;
+    isAnnouncing = true;
 
-        await new Promise((resolve, reject) => {
-          bellAudio.addEventListener("ended", resolve, { once: true });
-          bellAudio.addEventListener("error", reject, { once: true });
-          bellAudio.play().catch(reject);
-        });
-      } catch (error) {
-        console.error("Bel gagal diputar:", error);
-      }
+    try {
+      bellAudio.currentTime = 0;
+      await bellAudio.play();
+
+      await new Promise(resolve => {
+        bellAudio.onended = resolve;
+      });
 
       const speech = new SpeechSynthesisUtterance(
         "Nomor antrean " + a.nomor.replace("-", " ") +
@@ -289,13 +291,25 @@ if (soundEnabled) {
       );
 
       speech.lang = "id-ID";
-      speechSynthesis.speak(speech);
-    }
 
-    if (!a) {
-      lastCalls[loket] = null;
+      await new Promise(resolve => {
+        speech.onend = resolve;
+        speech.onerror = resolve;
+        speechSynthesis.speak(speech);
+      });
+
+    } catch (error) {
+      console.error("Pengumuman gagal:", error);
+    } finally {
+      isAnnouncing = false;
     }
   }
+
+  data.lokets.forEach(item => {
+    if (!item.antrean) {
+      lastCalls[item.loket] = null;
+    }
+  });
 }
   } catch (error) {
     console.error(error);
