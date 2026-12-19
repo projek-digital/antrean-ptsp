@@ -14,7 +14,6 @@
 :root {
   --navy: #101c35;
   --navy-light: #1b2d49;
-  --navy-card: #172943;
   --gold: #d6b875;
   --gold-light: #f0d696;
   --white: #ffffff;
@@ -26,11 +25,16 @@
 body {
   margin: 0;
   padding: 25px;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: Arial, sans-serif;
   background:
     linear-gradient(rgba(16,28,53,.78), rgba(16,28,53,.84)),
     url('/background-rutan.webp.png') center center / cover fixed no-repeat;
   color: var(--white);
+}
+
+button,
+input {
+  font-family: Arial, sans-serif;
 }
 
 .container {
@@ -79,7 +83,8 @@ header {
 }
 
 .header-title h1 {
-  font-size: 26px;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
   font-weight: 700;
   margin: 0 0 7px;
   letter-spacing: 0;
@@ -114,40 +119,30 @@ header {
   letter-spacing: .5px;
 }
 
-/* AKSEN JAWA */
+/* AKSEN */
 
 .jawa-line {
-  height: 4px;
+  height: 3px;
   width: 100%;
   margin: 0 0 18px;
-  background: repeating-linear-gradient(
+  background: linear-gradient(
     90deg,
-    var(--gold) 0 8px,
-    transparent 8px 12px,
-    rgba(214,184,117,.35) 12px 20px,
-    transparent 20px 24px
+    transparent,
+    var(--gold),
+    transparent
   );
-  opacity: .65;
+  opacity: .6;
 }
 
 /* PANEL INFORMASI */
 
 .panel {
-  position: relative;
   background: rgba(16,31,53,.94);
   border: 1px solid rgba(214,184,117,.65);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 20px 23px;
   margin-bottom: 22px;
   box-shadow: 0 6px 20px rgba(0,0,0,.2);
-}
-
-.panel h2 {
-  color: var(--gold-light);
-  font-size: 17px;
-  font-weight: 700;
-  margin: 0 0 10px;
-  letter-spacing: .3px;
 }
 
 .info-panel {
@@ -166,9 +161,15 @@ header {
   flex-shrink: 0;
   background: rgba(214,184,117,.15);
   border: 1px solid var(--gold);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--gold-light);
-  font-size: 23px;
+  font-size: 22px;
+}
+
+.info-panel h2 {
+  color: var(--gold-light);
+  font-size: 17px;
+  margin: 0 0 9px;
 }
 
 .info-panel p {
@@ -184,13 +185,36 @@ header {
   min-height: 16px;
 }
 
+/* DASHBOARD HEADING */
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 27px 0 17px;
+}
+
+.dashboard-heading h2 {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* TOMBOL */
 
 button {
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   padding: 12px 15px;
-  font-family: "Segoe UI", Arial, sans-serif;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -198,7 +222,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(1.12);
+  filter: brightness(1.1);
 }
 
 button:disabled {
@@ -233,27 +257,6 @@ button:disabled {
   padding: 11px 17px;
 }
 
-/* JUDUL DASHBOARD */
-
-.dashboard-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 27px 0 15px;
-}
-
-.dashboard-heading h2 {
-  font-size: 20px;
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: .3px;
-}
-
-.dashboard-heading h2 span {
-  color: var(--gold);
-}
-
 /* KARTU LOKET */
 
 .lokets {
@@ -264,23 +267,20 @@ button:disabled {
 
 .loket {
   position: relative;
-  overflow: hidden;
   background: rgba(16,31,53,.96);
-  border: 1px solid rgba(214,184,117,.7);
-  border-radius: 12px;
+  border: 1px solid rgba(214,184,117,.65);
+  border-radius: 10px;
   padding: 23px 18px 20px;
   text-align: center;
   box-shadow: 0 7px 20px rgba(0,0,0,.25);
 }
-
-/* Motif geometris terinspirasi batik */
 
 .loket::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 5px;
+  width: 4px;
   height: 100%;
   background: var(--gold);
   opacity: .8;
@@ -288,20 +288,22 @@ button:disabled {
 
 .loket h3 {
   display: inline-block;
-  color: var(--gold-light);
-  font-size: 17px;
+  color: var(--navy);
+  background: var(--gold);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: .8px;
+  letter-spacing: .5px;
   margin: 0;
-  padding: 8px 25px;
-  border-bottom: 1px solid rgba(214,184,117,.65);
+  padding: 9px 26px;
+  border-radius: 25px;
 }
 
 .nomor {
-  font-size: 66px;
+  font-family: Arial, sans-serif;
+  font-size: 58px;
   font-weight: 700;
   color: var(--gold-light);
-  margin: 19px 0 6px;
+  margin: 22px 0 8px;
   line-height: 1.1;
 }
 
@@ -312,26 +314,26 @@ button:disabled {
 }
 
 .divider-gold {
-  width: 65%;
+  width: 60%;
   height: 1px;
-  margin: 17px auto;
+  margin: 18px auto;
   background: rgba(214,184,117,.45);
 }
 
 .actions {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 9px;
   margin-top: 12px;
 }
 
 .actions button {
   font-size: 11px;
-  padding: 12px 7px;
+  padding: 12px 6px;
 }
 
 .actions .next {
-  grid-column: span 2;
+  grid-column: span 3;
   padding: 15px 8px;
   font-size: 13px;
   background: var(--gold);
@@ -345,18 +347,13 @@ button:disabled {
   align-items: center;
   gap: 22px;
   min-height: 105px;
-  margin-top: 23px;
+  margin-top: 22px;
 }
 
 .current-title {
   font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
-}
-
-.current-title span {
-  color: var(--gold);
-  margin-right: 7px;
 }
 
 .current-divider {
@@ -379,25 +376,14 @@ button:disabled {
   border-radius: 8px;
   padding: 9px 24px;
   color: var(--gold-light);
-  font-size: 34px;
+  font-family: Arial, sans-serif;
+  font-size: 32px;
   font-weight: 700;
 }
 
 .ticket-detail {
   color: var(--muted);
   font-size: 14px;
-}
-
-/* RESET */
-
-.reset-area {
-  text-align: right;
-  margin-top: 15px;
-}
-
-.reset-area button {
-  font-size: 11px;
-  padding: 10px 15px;
 }
 
 /* FOOTER */
@@ -449,7 +435,7 @@ footer span {
   }
 
   .header-title h1 {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .dashboard-heading {
@@ -457,8 +443,16 @@ footer span {
     flex-direction: column;
   }
 
+  .top-actions {
+    width: 100%;
+  }
+
+  .top-actions button {
+    flex: 1;
+  }
+
   .nomor {
-    font-size: 55px;
+    font-size: 52px;
   }
 
   .current-panel {
@@ -503,7 +497,7 @@ footer span {
 <div class="jawa-line"></div>
 
 <div class="panel info-panel">
-  <div class="info-icon">▤</div>
+  <div class="info-icon">i</div>
   <div>
     <h2>INFORMASI ANTREAN</h2>
     <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
@@ -512,22 +506,23 @@ footer span {
 </div>
 
 <div class="dashboard-heading">
-  <h2><span>▌</span> DASHBOARD OPERATOR</h2>
-  <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
-    BUKA MONITOR ↗
-  </button>
+  <h2>DASHBOARD OPERATOR</h2>
+
+  <div class="top-actions">
+    <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
+
+    <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
+      BUKA MONITOR
+    </button>
+  </div>
 </div>
 
 <div class="lokets" id="lokets"></div>
 
 <div class="panel current-panel">
-  <div class="current-title"><span>▌</span> ANTREAN SAAT INI</div>
+  <div class="current-title">ANTREAN SAAT INI</div>
   <div class="current-divider"></div>
   <div class="waiting" id="currentQueue">Memuat antrean...</div>
-</div>
-
-<div class="reset-area">
-  <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
 </div>
 
 <footer>
@@ -619,7 +614,9 @@ async function loadData() {
         return `
           <div class="loket">
             <h3>LOKET ${item.loket}</h3>
+
             <div class="nomor">${a ? a.nomor : '—'}</div>
+
             <div class="layanan">
               ${a ? a.layanan : 'Belum ada antrean dipanggil'}
             </div>
