@@ -256,8 +256,8 @@ async function loadMonitor() {
     document.getElementById("currentNumber").textContent =
       latestQueue ? latestQueue.nomor : "—";
 
-   if (soundEnabled) {
-  data.lokets.forEach(item => {
+if (soundEnabled) {
+  for (const item of data.lokets) {
     const a = item.antrean;
     const loket = item.loket;
 
@@ -266,25 +266,29 @@ async function loadMonitor() {
 
       const bell = new Audio("/bel-antrean.mp3");
 
-      bell.play().then(() => {
-        bell.onended = function () {
-          const speech = new SpeechSynthesisUtterance(
-            "Nomor antrean " + a.nomor.replace("-", " ") +
-            ", silakan menuju loket " + loket
-          );
+      try {
+        await new Promise((resolve, reject) => {
+          bell.addEventListener("ended", resolve, { once: true });
+          bell.addEventListener("error", reject, { once: true });
+          bell.play().catch(reject);
+        });
+      } catch (error) {
+        console.error("Bel gagal diputar:", error);
+      }
 
-          speech.lang = "id-ID";
-          speechSynthesis.speak(speech);
-        };
-      }).catch(error => {
-        console.log("Bel gagal diputar:", error);
-      });
+      const speech = new SpeechSynthesisUtterance(
+        "Nomor antrean " + a.nomor.replace("-", " ") +
+        ", silakan menuju loket " + loket
+      );
+
+      speech.lang = "id-ID";
+      speechSynthesis.speak(speech);
     }
 
     if (!a) {
       lastCalls[loket] = null;
     }
-  });
+  }
 }
   } catch (error) {
     console.error(error);
