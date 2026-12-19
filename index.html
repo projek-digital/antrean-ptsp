@@ -55,10 +55,9 @@ footer{text-align:center;color:#8794a9;font-size:12px;margin-top:35px}
 </header>
 
 <div class="panel">
-<h2>Tambah Antrean</h2>
-<p>Tekan tombol untuk membuat nomor antrean digital secara otomatis.</p>
-<button class="gold create" onclick="createQueue()">+ TAMBAH ANTREAN</button>
-<div id="message"></div>
+  <h2>Informasi Antrean</h2>
+  <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
+  <div id="message"></div>
 </div>
 
 <h2>DASHBOARD OPERATOR</h2>
@@ -99,15 +98,7 @@ async function createQueue() {
     loadData();
   } catch(e) { showMessage(e.message); }
 }
-
-async function actionQueue(action, loket) {
-  try {
-    await api(action, {loket});
-    showMessage('Perintah berhasil dijalankan.');
-    loadData();
-  } catch(e) { showMessage(e.message); }
-}
-
+  
 async function resetQueue() {
   if (!confirm('Yakin ingin menghapus seluruh antrean hari ini?')) return;
   try {
