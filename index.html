@@ -196,31 +196,6 @@ header {
   flex-wrap: wrap;
 }
 
-.start-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.start-controls input,
-.start-controls select {
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 14px;
-  min-width: 110px;
-}
-
-.start-controls input {
-  width: 130px;
-}
-
-.start-controls button {
-  height: 42px;
-}
-
 /* TOMBOL */
 
 button {
@@ -594,25 +569,6 @@ footer span {
 
   <div class="top-actions">
 
-  <div class="start-controls">
-    <input
-      type="number"
-      id="startNumber"
-      min="1"
-      placeholder="Nomor awal"
-    >
-
-    <select id="startLoket">
-      <option value="1">Loket 1</option>
-      <option value="2">Loket 2</option>
-      <option value="3">Loket 3</option>
-    </select>
-
-    <button class="green" onclick="startFromNumber()">
-      MULAI DARI NOMOR
-    </button>
-  </div>
-
   <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
 
   <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
@@ -699,37 +655,6 @@ async function resetQueue() {
   }
 }
 
-async function startFromNumber() {
-  const nomorAwal = Number(
-    document.getElementById('startNumber').value
-  );
-
-  const loket = Number(
-    document.getElementById('startLoket').value
-  );
-
-  if (!Number.isInteger(nomorAwal) || nomorAwal < 1) {
-    showMessage('Masukkan nomor awal yang valid.');
-    return;
-  }
-
-  if (!confirm(`Mulai memanggil A-${nomorAwal} di Loket ${loket}?`)) {
-    return;
-  }
-
-  try {
-    await api('start_from', {
-      nomorAwal: nomorAwal,
-      loket: loket
-    });
-
-    showMessage(`Antrean A-${nomorAwal} berhasil dipanggil di Loket ${loket}.`);
-    document.getElementById('startNumber').value = '';
-    loadData();
-  } catch(e) {
-    showMessage(e.message);
-  }
-}
 async function loadData() {
   try {
     const response = await fetch('/api/antrean', {
