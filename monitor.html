@@ -32,11 +32,40 @@ header {
   margin-bottom: 18px;
 }
 
-header img {
-  width: 50px;
-  height: 50px;
+.identity {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  max-width: 330px;
+}
+
+.identity img {
+  width: 58px;
+  height: 58px;
   object-fit: contain;
-  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
+  color: white;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+.identity-text strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.identity-text span {
+  color: #f0cc78;
+  font-size: 12px;
+  margin-top: 3px;
 }
 
 h1 {
@@ -46,16 +75,23 @@ h1 {
 }
 
 .sub {
-  color: #d6b875;
-  font-size: 17px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 
 .clock {
   position: absolute;
-  top: 20px;
-  right: 25px;
-  color: #d6b875;
-  font-size: 16px;
+  top: 12px;
+  right: 15px;
+  color: #ffffff;
+  background: rgba(16, 28, 53, 0.85);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   margin: 0;
   text-align: right;
 }
@@ -166,7 +202,14 @@ footer {
 <div class="container">
 
 <header>
-  <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+  <div class="identity">
+    <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+    <div class="identity-text">
+      <strong>KEMENTERIAN IMIGRASI DAN PEMASYARAKATAN</strong>
+      <span>REPUBLIK INDONESIA</span>
+    </div>
+  </div>
+
   <h1>PELAYANAN TERPADU SATU PINTU</h1>
   <div class="sub">RUTAN KELAS I SURAKARTA</div>
   <div class="clock" id="clock"></div>
