@@ -21,7 +21,9 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json().catch(() => null);
-    if (!response.ok) throw new Error(data?.message || data?.details || "Database error");
+    if (!response.ok) {
+      throw new Error(data?.message || data?.details || "Database error");
+    }
     return data;
   }
 
@@ -55,21 +57,26 @@ export default async function handler(req, res) {
     }
 
     if (action === "create") {
-      const rows = await db("?select=nomor");
-      const numbers = rows.map(r => Number(r.nomor?.split("-")[1]) || 0);
-      const nomor = "A-" + (Math.max(0, ...numbers) + 1);
+      const response = await fetch(
+        URL.replace(/\/$/, "") + "/rest/v1/rpc/buat_antrean",
+        {
+          method: "POST",
+          headers: {
+            apikey: KEY,
+            Authorization: `Bearer ${KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({})
+        }
+      );
 
-      const data = await db("", {
-        method: "POST",
-        body: JSON.stringify({
-          nomor,
-          nama: "Pengunjung",
-          layanan: "Pelayanan PTSP",
-          status: "Menunggu"
-        })
-      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data?.message || data?.details || "Gagal membuat antrean.");
+      }
 
-      return res.status(200).json({ success: true, antrean: data[0] });
+      const antrean = Array.isArray(data) ? data[0] : data;
+      return res.status(200).json({ success: true, antrean });
     }
 
     if (![1, 2, 3].includes(Number(loket))) {
@@ -83,6 +90,12 @@ export default async function handler(req, res) {
     );
 
     if (action === "call_next") {
+      if (current.length) {
+        return res.status(409).json({
+          error: "Selesaikan antrean yang sedang dipanggil terlebih dahulu."
+        });
+      }
+
       const waiting = await db(
         "?select=id,nomor,layanan&status=eq.Menunggu&order=id.asc&limit=1"
       );
