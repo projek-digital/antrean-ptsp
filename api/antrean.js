@@ -41,9 +41,9 @@ export default async function handler(req, res) {
     day: "2-digit"
   }).format(new Date());
 
-  const tanggalBesok = new Date(
-    new Date(tanggalHariIni + "T00:00:00+07:00").getTime() + 86400000
-  ).toISOString().slice(0, 10);
+ const tanggalBesokDate = new Date(`${tanggalHariIni}T00:00:00Z`);
+tanggalBesokDate.setUTCDate(tanggalBesokDate.getUTCDate() + 1);
+const tanggalBesok = tanggalBesokDate.toISOString().slice(0, 10);
 
   try {
     if (req.method === "GET") {
