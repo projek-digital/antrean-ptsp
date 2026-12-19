@@ -191,14 +191,19 @@ let lastCalls = {};
 function enableSound() {
   soundEnabled = true;
 
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-    const speech = new SpeechSynthesisUtterance("Suara antrean aktif");
-    speech.lang = "id-ID";
-    speechSynthesis.speak(speech);
-  }
-}
+  const bell = new Audio("/bel-antrean.mp3");
+  bell.play();
 
+  bell.onended = function () {
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance("Suara antrean aktif");
+      speech.lang = "id-ID";
+      speechSynthesis.speak(speech);
+    }
+  };
+}
 function updateClock() {
   document.getElementById("clock").textContent =
     new Date().toLocaleString("id-ID", {
