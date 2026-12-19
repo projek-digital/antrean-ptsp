@@ -39,7 +39,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         lokets: [1, 2, 3].map(n => ({
           loket: n,
-          antrean: called.find(r => r.loket === n) || null
+          antrean: called.find(r => Number(r.loket) === n) || null
         })),
         waiting: waiting.slice(0, 8),
         totalWaiting: waiting.length
