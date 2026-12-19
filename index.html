@@ -243,6 +243,35 @@ button:disabled {
   color: var(--navy);
   padding: 11px 17px;
 }
+  .start-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 250px;
+  padding: 15px;
+  background: #1b2d49;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  z-index: 20;
+  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+.start-panel[hidden] {
+  display: none;
+}
+
+.start-panel input,
+.start-panel select {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 12px;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+}
+
+.top-actions {
+  position: relative;
+}
 
 /* KARTU LOKET */
 
@@ -567,15 +596,32 @@ footer span {
 <div class="dashboard-heading">
   <h2>DASHBOARD OPERATOR</h2>
 
-  <div class="top-actions">
-    <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
+<div class="top-actions">
+  <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
 
-    <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
-      BUKA MONITOR
-    </button>
+  <button class="dark" onclick="toggleStartPanel()">
+    MULAI DARI NOMOR
+  </button>
+
+  <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
+    BUKA MONITOR
+  </button>
+
+  <div class="start-panel" id="startPanel" hidden>
+    <label>Nomor awal antrean</label>
+    <input type="number" id="nomorAwal" min="1" placeholder="Contoh: 16">
+
+    <label>Mulai di loket</label>
+    <select id="loketAwal">
+      <option value="1">Loket 1</option>
+      <option value="2">Loket 2</option>
+      <option value="3">Loket 3</option>
+    </select>
+
+    <button class="gold" onclick="startFromQueue()">MULAI</button>
   </div>
 </div>
-
+  
 <div class="lokets" id="lokets"></div>
 
 <div class="panel current-panel">
@@ -612,7 +658,38 @@ async function api(action, extra={}) {
 function showMessage(text) {
   document.getElementById('message').textContent = text;
 }
+function toggleStartPanel() {
+  const panel = document.getElementById('startPanel');
+  panel.hidden = !panel.hidden;
 
+  if (!panel.hidden) {
+    document.getElementById('nomorAwal').focus();
+  }
+}
+
+async function startFromQueue() {
+  const nomorAwal = Number(document.getElementById('nomorAwal').value);
+  const loketAwal = Number(document.getElementById('loketAwal').value);
+
+  if (!Number.isInteger(nomorAwal) || nomorAwal < 1) {
+    showMessage('Masukkan nomor awal yang valid.');
+    return;
+  }
+
+  try {
+    await api('start_from', {
+      nomorAwal,
+      loket: loketAwal
+    });
+
+    showMessage(`Antrean dimulai dari A-${nomorAwal} di Loket ${loketAwal}.`);
+    document.getElementById('startPanel').hidden = true;
+    document.getElementById('nomorAwal').value = '';
+    loadData();
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
 const busyLokets = new Set();
 
 async function actionQueue(action, loket) {
