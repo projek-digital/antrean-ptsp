@@ -94,6 +94,54 @@ const tanggalBesok = tanggalBesokDate.toISOString().slice(0, 10);
     }
 
     const { action, loket } = req.body || {};
+    if (action === "start_from") {
+  const nomorAwal = Number(req.body.nomorAwal);
+  const loketAwal = Number(loket);
+
+  if (!Number.isInteger(nomorAwal) || nomorAwal < 1) {
+    return res.status(400).json({
+      error: "Nomor awal tidak valid."
+    });
+  }
+
+  if (![1, 2, 3].includes(loketAwal)) {
+    return res.status(400).json({
+      error: "Loket tidak valid."
+    });
+  }
+
+  const response = await fetch(
+    URL.replace(/\/$/, "") +
+      "/rest/v1/rpc/mulai_antrean",
+    {
+      method: "POST",
+      headers: {
+        apikey: KEY,
+        Authorization: `Bearer ${KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        p_nomor_awal: nomorAwal,
+        p_loket: loketAwal
+      })
+    }
+  );
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(
+      data?.message || data?.details || "Gagal memulai antrean."
+    );
+  }
+
+  const antrean = Array.isArray(data) ? data[0] : data;
+
+  return res.status(200).json({
+    success: true,
+    antrean
+  });
+}
 
     // Reset manual tetap tersedia.
     // PERHATIAN: tindakan ini menghapus seluruh riwayat.
