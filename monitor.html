@@ -187,14 +187,17 @@ footer {
 <script>
 let soundEnabled = false;
 let lastCalls = {};
+let bellAudio;
 
 function enableSound() {
   soundEnabled = true;
 
-  const bell = new Audio("/bel-antrean.mp3");
-  bell.play();
+  bellAudio = new Audio("/bel-antrean.mp3");
+  bellAudio.preload = "auto";
 
-  bell.onended = function () {
+  bellAudio.onended = function () {
+    bellAudio.onended = null;
+
     if ("speechSynthesis" in window) {
       speechSynthesis.cancel();
 
@@ -203,6 +206,10 @@ function enableSound() {
       speechSynthesis.speak(speech);
     }
   };
+
+  bellAudio.play().catch(error => {
+    console.error("Audio gagal:", error);
+  });
 }
 function updateClock() {
   document.getElementById("clock").textContent =
@@ -264,13 +271,13 @@ if (soundEnabled) {
     if (a && lastCalls[loket] !== a.called_at) {
       lastCalls[loket] = a.called_at;
 
-      const bell = new Audio("/bel-antrean.mp3");
-
       try {
+        bellAudio.currentTime = 0;
+
         await new Promise((resolve, reject) => {
-          bell.addEventListener("ended", resolve, { once: true });
-          bell.addEventListener("error", reject, { once: true });
-          bell.play().catch(reject);
+          bellAudio.addEventListener("ended", resolve, { once: true });
+          bellAudio.addEventListener("error", reject, { once: true });
+          bellAudio.play().catch(reject);
         });
       } catch (error) {
         console.error("Bel gagal diputar:", error);
