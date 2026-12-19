@@ -90,40 +90,57 @@ export default async function handler(req, res) {
       `?select=id,nomor,layanan&status=eq.Dipanggil&loket=eq.${loketNumber}&order=called_at.desc&limit=1`
     );
 
-    if (action === "call_next") {
+   if (action === "call_next") {
+  // Selesaikan antrean sebelumnya secara otomatis
   if (current.length) {
-    await db(
-      `?id=eq.${current[0].id}`,
-      {
-        method: "PATCH",
-        body: JSON.stringify({
-          status: "Selesai",
-          completed_at: new Date().toISOString()
-        })
-      }
-    );
+    await db(`?id=eq.${current[0].id}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        status: "Selesai",
+        completed_at: new Date().toISOString()
+      })
+    });
   }
 
-      const waiting = await db(
-        "?select=id,nomor,layanan&status=eq.Menunggu&order=id.asc&limit=1"
-      );
-
-      if (!waiting.length) {
-        return res.status(404).json({ error: "Tidak ada antrean menunggu." });
-      }
-
-      const data = await db(`?id=eq.${waiting[0].id}`, {
-        method: "PATCH",
-        body: JSON.stringify({
-          status: "Dipanggil",
-          loket: loketNumber,
-          called_at: new Date().toISOString()
-        })
-      });
-
-      return res.status(200).json({ success: true, antrean: data[0] });
+  // Buat nomor antrean baru
+  const response = await fetch(
+    URL.replace(/\/$/, "") + "/rest/v1/rpc/buat_antrean",
+    {
+      method: "POST",
+      headers: {
+        apikey: KEY,
+        Authorization: `Bearer ${KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
     }
+  );
 
+  const antreanBaru = await response.json();
+
+  if (!response.ok) {
+    throw new Error(antreanBaru?.message || "Gagal membuat antrean.");
+  }
+
+  const antrean = Array.isArray(antreanBaru)
+    ? antreanBaru[0]
+    : antreanBaru;
+
+  // Langsung panggil nomor baru
+  const data = await db(`?id=eq.${antrean.id}`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      status: "Dipanggil",
+      loket: loketNumber,
+      called_at: new Date().toISOString()
+    })
+  });
+
+  return res.status(200).json({
+    success: true,
+    antrean: data[0]
+  });
+}
     if (!current.length) {
       return res.status(404).json({ error: "Belum ada antrean di loket ini." });
     }
