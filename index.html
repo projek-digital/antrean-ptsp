@@ -193,7 +193,6 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 /* TOMBOL */
@@ -568,13 +567,12 @@ footer span {
   <h2>DASHBOARD OPERATOR</h2>
 
   <div class="top-actions">
+    <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
 
-  <button class="red" onclick="resetQueue()">RESET ANTREAN</button>
-
-  <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
-    BUKA MONITOR
-  </button>
-
+    <button class="monitor-button" onclick="window.open('/monitor.html', '_blank')">
+      BUKA MONITOR
+    </button>
+  </div>
 </div>
 
 <div class="lokets" id="lokets"></div>
