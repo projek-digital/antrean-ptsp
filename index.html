@@ -121,6 +121,7 @@ header {
   letter-spacing: .5px;
 }
 
+
 /* PANEL INFORMASI */
 
 .panel {
@@ -136,7 +137,6 @@ header {
   display: flex;
   align-items: stretch;
   gap: 22px;
-  min-height: 0;
   padding: 20px 23px;
   background: rgba(10,29,55,.88);
   border: 2px solid var(--gold);
@@ -171,39 +171,61 @@ header {
 .info-content {
   flex: 1;
   min-width: 0;
-  border-left: 2px solid var(--gold);
-  padding-left: 24px;
 }
 
-.info-panel h2 {
+.info-columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 15px;
+}
+
+.info-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(214,184,117,.7);
+  border-radius: 15px;
+  background: rgba(16,31,53,.55);
+}
+
+.info-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--gold-light);
-  font-size: 23px;
-  margin: 0 0 14px;
+  font-size: 19px;
+  margin: 0 0 15px;
 }
 
-.info-panel p {
-  margin: 0 0 9px;
+.info-card p {
+  margin: 0 0 10px;
   color: var(--white);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .info-line {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 
 .info-line span {
-  font-size: 22px;
-  min-width: 28px;
+  font-size: 20px;
+  min-width: 27px;
+}
+
+.info-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .smile-note {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 5px;
   padding: 10px 16px;
   border: 1px solid var(--gold);
   border-radius: 30px;
@@ -212,43 +234,35 @@ header {
   font-weight: 700;
   font-style: italic;
 }
+
 #message {
   display: inline-flex;
   align-items: center;
-  margin-top: 18px;
+  margin-top: 0;
   padding: 10px 18px;
   border: 1px solid #43b98a;
   border-radius: 30px;
   background: rgba(40,118,92,.3);
   color: #b9f5d9;
   font-size: 13px;
-  min-height: 0;
 }
 
 #message:empty {
   display: none;
 }
 
+@media(max-width:900px) {
+  .info-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media(max-width:700px) {
   .info-panel {
     display: none;
   }
-
-  .info-icon {
-    width: 100%;
-    min-width: 0;
-    height: 75px;
-  }
-
-  .info-content {
-    border-left: 0;
-    padding-left: 0;
-  }
-
-  .info-panel h2 {
-    font-size: 20px;
-  }
 }
+
 
 /* DASHBOARD HEADING */
 
@@ -610,38 +624,57 @@ footer span {
 </header>
 
 <div class="jawa-line"></div>
+
 <div class="panel info-panel">
 
- <div class="info-icon">
-  <span>🎫</span>
-  <strong>ANTREAN PTSP</strong>
-</div>
-
-  <div class="info-content">
-    <h2>INFORMASI ANTREAN</h2>
-
-    <div class="info-line">
-      <span>🎫</span>
-      <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
-    </div>
-
-    <div class="info-line">
-      <span>🔊</span>
-      <p>Apabila beberapa loket memanggil antrean secara bersamaan, sistem akan mengatur pemutaran suara secara bergantian agar tidak saling bertumpuk.</p>
-    </div>
-    
-<div class="info-line">
-  <span>🔢</span>
-  <p>Jika antrean manual sudah berjalan sebelum sistem dioperasikan, petugas dapat menggunakan fitur MULAI DARI NOMOR dengan memasukkan nomor antrean berikutnya agar sistem melanjutkan antrean sesuai urutan.</p>
-</div>
-    
-    <div class="smile-note">
-      😊 Jangan lupa tersenyum, karena pelayanan yang baik dimulai dari keramahan.
-    </div>
-
-    <div id="message"></div>
+  <div class="info-icon">
+    <span>🎫</span>
+    <strong>ANTREAN PTSP</strong>
   </div>
 
+  <div class="info-content">
+
+    <div class="info-columns">
+
+      <div class="info-card">
+        <h2>🎫 INFORMASI ANTREAN</h2>
+
+        <div class="info-line">
+          <span>🎫</span>
+          <p>Nomor antrean dibuat otomatis saat petugas menekan PANGGIL BERIKUTNYA.</p>
+        </div>
+
+        <div class="info-line">
+          <span>🔊</span>
+          <p>Apabila beberapa loket memanggil antrean secara bersamaan, sistem akan mengatur pemutaran suara secara bergantian agar tidak saling bertumpuk.</p>
+        </div>
+
+        <div class="info-line">
+          <span>🔢</span>
+          <p>Jika antrean manual sudah berjalan sebelum sistem dioperasikan, petugas dapat menggunakan fitur MULAI DARI NOMOR dengan memasukkan nomor antrean berikutnya agar sistem melanjutkan antrean sesuai urutan.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>🔊 INFORMASI SUARA</h2>
+
+        <div class="info-line">
+          <span>🖥️</span>
+          <p>Jika suara monitor tidak terdengar, pastikan koneksi internet stabil dan tombol <strong>AKTIFKAN SUARA</strong> pada monitor <strong>(Loket 2)</strong> sudah diklik.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-bottom">
+      <div class="smile-note">
+        😊 Jangan lupa tersenyum, karena pelayanan yang baik dimulai dari keramahan.
+      </div>
+
+      <div id="message"></div>
+    </div>
+
+  </div>
 </div>
 
 <div class="dashboard-heading">
