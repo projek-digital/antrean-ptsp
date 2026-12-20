@@ -29,11 +29,12 @@ button,input{font-family:inherit}
 .viewport::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
 .shell{position:relative;z-index:2;width:100%;max-width:1040px;min-height:600px;display:grid;grid-template-columns:1.15fr 0.85fr;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(212,158,45,.12);background:var(--panel-dark);animation:fadeUp .55s cubic-bezier(.16,1,.3,1)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:36px 40px;overflow:hidden}
-.visual::before{content:"";position:absolute;inset:0;background:url('/background-rutan.webp.png') center center/cover no-repeat;transform:scale(1.03);transition:transform 8s ease}
+.visual{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:28px;padding:36px 40px;overflow:hidden}
+.visual::before{content:"";position:absolute;inset:0;background:url('/background-rutan.webp.png') center 65%/cover no-repeat;transform:scale(1.03);transition:transform 8s ease}
 .shell:hover .visual::before{transform:scale(1.07)}
-.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,31,.68) 0%,rgba(6,15,31,.14) 38%,rgba(6,15,31,.82) 70%,rgba(4,10,22,.97) 100%)}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,22,.82) 0%,rgba(4,10,22,.48) 50%,rgba(4,10,22,.16) 100%),linear-gradient(90deg,rgba(4,10,22,.62) 0%,transparent 75%)}
 .visual-top,.visual-bottom{position:relative;z-index:2}
+.visual-bottom{margin-top:0;max-width:92%}
 .brand{display:flex;align-items:center;gap:14px}
 .brand-logo{width:54px;height:54px;padding:5px;border-radius:14px;background:rgba(12,26,51,.78);border:1px solid rgba(247,220,146,.45);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .brand-logo img{width:100%;height:100%;object-fit:contain}
