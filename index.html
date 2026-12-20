@@ -47,6 +47,10 @@ body {
   min-height: 100%;
 }
 
+html.auth-checking body {
+  visibility: hidden;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -936,6 +940,31 @@ footer {
   }
 }
 </style>
+
+<script>
+  document.documentElement.classList.add('auth-checking');
+  window.__authPromise = (async () => {
+    try {
+      const res = await fetch('/api/session', { cache: 'no-store' });
+      if (!res.ok) {
+        window.location.replace('/login.html');
+        return false;
+      }
+      document.documentElement.classList.remove('auth-checking');
+      return true;
+    } catch {
+      window.location.replace('/login.html');
+      return false;
+    }
+  })();
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      document.documentElement.classList.add('auth-checking');
+      window.location.reload();
+    }
+  });
+</script>
 </head>
 <body>
 
@@ -1085,6 +1114,15 @@ footer {
         </svg>
         RESET ANTREAN
       </button>
+
+      <button type="button" class="btn btn-slate" onclick="logout()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        KELUAR
+      </button>
     </div>
   </div>
 
@@ -1150,7 +1188,12 @@ async function api(action, extra = {}) {
     body: JSON.stringify({ action, ...extra })
   });
 
-  const data = await response.json();
+  if (response.status === 401) {
+    window.location.replace('/login.html');
+    throw new Error('Sesi login habis. Silakan masuk ulang.');
+  }
+
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(data.error || 'Terjadi kesalahan.');
@@ -1262,6 +1305,21 @@ async function resetQueue() {
     loadData();
   } catch (e) {
     showMessage(e.message);
+  }
+}
+
+async function logout() {
+  if (!confirm('Keluar dari halaman operator?')) return;
+
+  try {
+    const res = await fetch('/api/logout', { method: 'POST' });
+    if (!res.ok) {
+      showMessage('Gagal keluar dari sesi. Coba lagi.');
+      return;
+    }
+    window.location.replace('/login.html');
+  } catch {
+    showMessage('Tidak dapat terhubung ke server untuk keluar.');
   }
 }
 
@@ -1386,8 +1444,11 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-loadData();
-setInterval(loadData, 3000);
+window.__authPromise.then((ok) => {
+  if (!ok) return;
+  loadData();
+  setInterval(loadData, 3000);
+});
 </script>
 
 </body>
