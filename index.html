@@ -780,22 +780,35 @@ async function startFromQueue() {
 const busyLokets = new Set();
 
 async function actionQueue(action, loket) {
-  if (action === 'call_next' && busyLokets.has(loket)) {
+  if (
+    (action === 'call_next' || action === 'skip') &&
+    busyLokets.has(loket)
+  ) {
     return;
   }
 
-  if (action === 'call_next') {
+  const perluLock = action === 'call_next' || action === 'skip';
+
+  if (perluLock) {
     busyLokets.add(loket);
     loadData();
   }
 
   try {
     await api(action, {loket});
-    showMessage('Perintah berhasil dijalankan.');
+
+    if (action === 'skip') {
+      await api('call_next', {loket});
+      showMessage('Antrean dilewati. Antrean berikutnya dipanggil.');
+    } else {
+      showMessage('Perintah berhasil dijalankan.');
+    }
+
   } catch(e) {
     showMessage(e.message);
+
   } finally {
-    if (action === 'call_next') {
+    if (perluLock) {
       setTimeout(() => {
         busyLokets.delete(loket);
         loadData();
@@ -805,6 +818,7 @@ async function actionQueue(action, loket) {
     }
   }
 }
+
 
 async function resetQueue() {
   if (!confirm('Yakin ingin menghapus seluruh antrean hari ini?')) return;
