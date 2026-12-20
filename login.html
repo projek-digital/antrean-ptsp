@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Operator · Antrean PTSP Rutan Surakarta</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #0b1c36;
+  --navy-text: #0f213d;
+  --slate: #475569;
+  --slate-muted: #64748b;
+  --gold-light: #f0d696;
+  --gold-soft: #dfc17a;
+  --gold-start: #ecc974;
+  --gold-end: #c89731;
+  --emerald: #10b981;
+  --rose-bg: rgba(225, 29, 72, 0.1);
+  --rose-border: rgba(225, 29, 72, 0.35);
+  --rose-text: #9f1239;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* LATAR GEDUNG FULL-BLEED */
+.page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 56px) clamp(24px, 5vw, 76px);
+  gap: clamp(28px, 4vw, 64px);
+  overflow: hidden;
+  background-color: var(--navy);
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('/background-rutan.webp.png') center center / cover no-repeat;
+  filter: blur(2.5px) brightness(0.95) saturate(1.08);
+  transform: scale(1.04);
+}
+
+.page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(240, 200, 115, 0.22), transparent 42%),
+    linear-gradient(100deg, rgba(6, 18, 40, 0.90) 0%, rgba(10, 27, 54, 0.68) 48%, rgba(12, 30, 58, 0.28) 100%),
+    linear-gradient(180deg, rgba(8, 22, 46, 0.35) 0%, rgba(6, 16, 34, 0.62) 100%);
+}
+
+/* SISI KIRI: BRANDING & JUDUL */
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f8fafc;
+  min-width: 0;
+  padding: 6px 0 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(240, 214, 150, 0.55);
+  background: rgba(11, 28, 54, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gold-light);
+  opacity: 0.92;
+}
+
+.hero-content {
+  max-width: 560px;
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 28, 54, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+}
+
+.ministry {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: clamp(32px, 4.1vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.gold-rule {
+  width: 52px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-start), var(--gold-end));
+  margin: 22px 0 16px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-style: italic;
+  font-weight: 500;
+  color: #e9dcc0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* SISI KANAN: KARTU GLASSMORPHISM */
+.login-area {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  min-width: 360px;
+  padding: 36px 34px 28px;
+  border-radius: 22px;
+  background: rgba(244, 247, 252, 0.80);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 24px 60px rgba(5, 14, 30, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--navy-text);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .login-card {
+    background: rgba(248, 250, 252, 0.96);
+  }
+}
+
+.login-card h2 {
+  margin: 0 0 6px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--navy-text);
+}
+
+.card-subtitle {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.error-box {
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--rose-bg);
+  border: 1px solid var(--rose-border);
+  color: var(--rose-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.error-box:empty {
+  display: none;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy-text);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--slate-muted);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 46px;
+  padding: 0 42px 0 42px;
+  border-radius: 11px;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy-text);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+
+.input-wrap input:focus {
+  background: #ffffff;
+  border-color: #c89731;
+  box-shadow: 0 0 0 3.5px rgba(236, 201, 116, 0.28);
+}
+
+.eye-btn {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--slate-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.eye-btn:hover {
+  background: rgba(15, 33, 61, 0.06);
+  color: var(--navy-text);
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  margin: 4px 0 22px;
+}
+
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--navy-text);
+  cursor: pointer;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--gold-start) 0%, var(--gold-end) 100%);
+  color: var(--navy-text);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(180, 128, 28, 0.3);
+  transition: filter 0.18s, transform 0.12s, opacity 0.18s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(15, 33, 61, 0.12);
+  margin: 20px 0 18px;
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid rgba(15, 33, 61, 0.22);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--navy-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 33, 61, 0.38);
+}
+
+.card-footer {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--slate);
+}
+
+/* RESPONSIVE TABLET & HP */
+@media (max-width: 920px) {
+  .page {
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 20px;
+    gap: 28px;
+  }
+
+  .hero {
+    padding: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .brand {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .hero-content {
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gold-rule {
+    margin: 16px auto 12px;
+  }
+
+  .login-area {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .login-card {
+    min-width: 0;
+    max-width: 420px;
+    padding: 28px 22px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-text strong {
+    font-size: 14px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .ministry {
+    font-size: 10.5px;
+    letter-spacing: 0.9px;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <!-- SISI KIRI: IDENTITAS INSTANSI -->
+  <section class="hero">
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo Kementerian">
+      </div>
+      <div class="brand-text">
+        <strong>RUTAN KELAS I SURAKARTA</strong>
+        <span>Pelayanan Terpadu Satu Pintu</span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Layanan Aktif
+      </div>
+
+      <p class="ministry">Kementerian Imigrasi dan Pemasyarakatan · Republik Indonesia</p>
+      <h1>Sistem Manajemen<br>Antrean PTSP</h1>
+      <div class="gold-rule"></div>
+      <p class="tagline">Pelayanan dengan Tertib dan Berbudaya</p>
+    </div>
+  </section>
+
+  <!-- SISI KANAN: FORM LOGIN GLASSMORPHISM -->
+  <section class="login-area">
+    <div class="login-card">
+      <h2>Portal Operator</h2>
+      <p class="card-subtitle">Masuk untuk mengelola panggilan antrean layanan.</p>
+
+      <div id="loginError" class="error-box" role="alert"></div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="username">ID Operator</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Kata Sandi</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="eye-btn" id="togglePassword" aria-label="Tampilkan kata sandi">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="remember-row">
+          <label class="remember-label">
+            <input id="remember" type="checkbox">
+            <span>Ingat sesi di perangkat ini</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span>Masuk ke Dashboard</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19
