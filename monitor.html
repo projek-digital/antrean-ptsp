@@ -468,10 +468,9 @@ async function loadMonitor() {
           });
 
           const speech = new SpeechSynthesisUtterance(
-            "Nomor antrean" + a.nomor.replace("-", " ") +
-            ", silakan ke loket " + loket
-          );
-
+  "Nomor " + a.nomor.replace("-", " ") +
+  ", silakan menuju loket " + loket
+);
           speech.lang = "id-ID";
 
           await new Promise(resolve => {
