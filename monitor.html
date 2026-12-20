@@ -467,10 +467,11 @@ async function loadMonitor() {
             bellAudio.onended = resolve;
           });
 
-          const speech = new SpeechSynthesisUtterance(
-  "Nomor antrean " + a.nomor.replace("-", " ") +
-  ", silakan menuju loket " + loket
-);
+         const speech = new SpeechSynthesisUtterance();
+speech.text = "Nomor antrean " + a.nomor.replace("-", " ") +
+  ", silakan ke loket " + loket;
+speech.lang = "id-ID";
+speech.rate = 0.9;
           speech.lang = "id-ID";
 
           await new Promise(resolve => {
