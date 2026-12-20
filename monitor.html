@@ -195,12 +195,15 @@ button {
 .slideshow-panel h2 {
   display: none;
 }
-
+  
 .slideshow-panel img {
   display: block;
   width: 100%;
-  height: clamp(200px,25vw,340px);
-  object-fit: contain;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  object-fit: fill;
   object-position: center;
 }
 
