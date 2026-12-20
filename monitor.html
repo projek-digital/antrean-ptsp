@@ -472,6 +472,7 @@ speech.text = "Nomor antrean " + a.nomor.replace("-", " ") +
   ", silakan ke loket " + loket;
 speech.lang = "id-ID";
 speech.rate = 0.9;
+          speech.onstart = () => console.log("SUARA MULAI:", speech.text);
           speech.lang = "id-ID";
 
           await new Promise(resolve => {
