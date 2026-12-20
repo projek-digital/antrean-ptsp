@@ -1,4 +1,4 @@
-
+import { requireAuth } from "./_auth.js";
 export default async function handler(req, res) {
   const URL = process.env.SUPABASE_URL;
   const KEY = process.env.SUPABASE_SECRET_KEY;
@@ -87,12 +87,13 @@ const tanggalBesok = tanggalBesokDate.toISOString().slice(0, 10);
       });
     }
 
-    if (req.method !== "POST") {
+   if (req.method !== "POST") {
       return res.status(405).json({
         error: "Metode tidak diizinkan."
       });
     }
 
+    if (!requireAuth(req, res)) return;
     const { action, loket } = req.body || {};
     if (action === "start_from") {
   const nomorAwal = Number(req.body.nomorAwal);
