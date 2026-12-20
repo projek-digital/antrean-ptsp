@@ -208,10 +208,7 @@ button {
 }
 
 .slide-indicator {
-  color: #f0cc78;
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 10px;
+  display: none;
 }
 
 /* ANTREAN SAAT INI */
@@ -415,6 +412,11 @@ footer {
          src="/Alur%20Layanan.png"
          alt="Informasi layanan kunjungan">
 
+    <div class="slide-indicator" id="slideIndicator">
+      1 / 4
+    </div>
+  </div>
+
   <div class="panel current-panel">
     <h2>ANTREAN SAAT INI</h2>
     <div class="current-number" id="currentNumber">—</div>
@@ -587,6 +589,8 @@ function showSlide() {
 
   document.getElementById("slideTitle").textContent = slide.title;
   document.getElementById("slideImage").src = slide.image;
+  document.getElementById("slideIndicator").textContent =
+    (currentSlide + 1) + " / " + slides.length;
 
   currentSlide = (currentSlide + 1) % slides.length;
 }
