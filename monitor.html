@@ -12,18 +12,24 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  padding: 24px;
+  min-height: 100vh;
+  padding: clamp(10px, 1.5vw, 24px);
   font-family: Arial, sans-serif;
   background:
-    linear-gradient(rgba(5, 19, 43, 0.84), rgba(5, 19, 43, 0.90)),
+    linear-gradient(rgba(5,19,43,.84),rgba(5,19,43,.90)),
     url('/background-rutan.webp.png') center center / cover fixed no-repeat;
   color: white;
 }
 
 .container {
-  max-width: 1600px;
+  width: 100%;
+  max-width: 1800px;
   margin: auto;
 }
 
@@ -32,8 +38,8 @@ header {
   position: relative;
   text-align: center;
   min-height: 125px;
-  margin-bottom: 20px;
-  padding: 0 350px;
+  margin-bottom: clamp(12px,1.5vw,20px);
+  padding: 0 clamp(190px,24vw,350px);
 }
 
 .identity {
@@ -44,12 +50,12 @@ header {
   align-items: center;
   gap: 10px;
   text-align: left;
-  width: 330px;
+  width: clamp(180px,22vw,330px);
 }
 
 .identity img {
-  width: 58px;
-  height: 58px;
+  width: clamp(42px,4vw,58px);
+  height: clamp(42px,4vw,58px);
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -58,24 +64,24 @@ header {
   display: flex;
   flex-direction: column;
   color: white;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 5px rgba(0,0,0,.8);
   min-width: 0;
 }
 
 .identity-text strong {
-  font-size: 14px;
+  font-size: clamp(10px,1vw,14px);
   line-height: 1.4;
 }
 
 .identity-text span {
   color: #f0cc78;
-  font-size: 12px;
+  font-size: clamp(9px,.85vw,12px);
   margin-top: 3px;
 }
 
 h1 {
   margin: 0 0 5px;
-  font-size: 30px;
+  font-size: clamp(20px,2.2vw,30px);
   letter-spacing: 1px;
   line-height: 1.25;
 }
@@ -83,10 +89,10 @@ h1 {
 .sub {
   display: inline-block;
   color: #101c35;
-  background: linear-gradient(90deg, #d6b875, #f5dc9b, #d6b875);
+  background: linear-gradient(90deg,#d6b875,#f5dc9b,#d6b875);
   padding: 7px 28px;
   border-radius: 30px;
-  font-size: 17px;
+  font-size: clamp(12px,1.25vw,17px);
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -96,11 +102,11 @@ h1 {
   top: 8px;
   right: 10px;
   color: white;
-  background: rgba(4, 17, 39, 0.85);
-  border: 1px solid rgba(214, 184, 117, 0.65);
+  background: rgba(4,17,39,.85);
+  border: 1px solid rgba(214,184,117,.65);
   padding: 10px 14px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: clamp(10px,1vw,14px);
   font-weight: bold;
   text-align: center;
 }
@@ -108,7 +114,7 @@ h1 {
 button {
   display: block;
   margin: 12px auto 0;
-  background: linear-gradient(135deg, #f5dc9b, #d6b875);
+  background: linear-gradient(135deg,#f5dc9b,#d6b875);
   color: #101c35;
   border: 0;
   padding: 11px 20px;
@@ -120,23 +126,23 @@ button {
 /* PANEL LOKET */
 .lokets {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(10px,1.3vw,20px);
 }
 
 .card,
 .panel {
-  background: rgba(4, 22, 49, 0.94);
+  background: rgba(4,22,49,.94);
   border: 1.5px solid #d6b875;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 25px rgba(0,0,0,.28);
 }
 
 .card {
-  padding: 28px 20px;
+  padding: clamp(15px,2vw,28px) 12px;
   text-align: center;
-  min-height: 280px;
-  background: rgba(4, 22, 49, 0.72);
+  min-height: clamp(190px,21vw,280px);
+  background: rgba(4,22,49,.72);
   backdrop-filter: blur(8px);
 }
 
@@ -144,12 +150,12 @@ button {
 .panel h2 {
   color: #f0cc78;
   letter-spacing: 1.5px;
-  font-size: 28px;
+  font-size: clamp(19px,2.1vw,28px);
   margin: 4px 0 10px;
 }
 
 .number {
-  font-size: 105px;
+  font-size: clamp(55px,7.8vw,105px);
   font-weight: bold;
   color: #e7c36f;
   margin: 8px 0;
@@ -158,23 +164,23 @@ button {
 
 .service {
   color: #d5deeb;
-  font-size: 20px;
+  font-size: clamp(13px,1.5vw,20px);
 }
 
 /* BAGIAN BAWAH */
 .bottom {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(10px,1.3vw,20px);
   margin-top: 20px;
   align-items: stretch;
 }
 
 .panel {
-  padding: 20px;
+  padding: clamp(12px,1.5vw,20px);
   text-align: center;
   min-width: 0;
-  min-height: 450px;
+  min-height: clamp(280px,32vw,450px);
 }
 
 /* SLIDESHOW */
@@ -194,7 +200,7 @@ button {
 .slideshow-panel img {
   display: block;
   width: 100%;
-  height: auto;
+  height: clamp(200px,25vw,340px);
   object-fit: contain;
   object-position: center;
 }
@@ -220,13 +226,14 @@ button {
 }
 
 .current-number {
-  font-size: clamp(150px, 15vw, 240px);
+  font-size: clamp(90px,15vw,240px);
   font-weight: bold;
   color: #e7c36f;
   text-align: center;
   line-height: 1.1;
   padding: 15px 0;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* FOOTER */
@@ -238,11 +245,10 @@ footer {
   padding-bottom: 5px;
 }
 
-/* RESPONSIVE */
+/* LAPTOP DAN MONITOR */
 @media (max-width: 1000px) {
   header {
-    padding: 0;
-    padding-top: 85px;
+    padding: 85px 10px 0;
   }
 
   .identity {
@@ -254,16 +260,9 @@ footer {
     right: 0;
     top: 5px;
   }
-
-  .bottom {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .slideshow-panel img {
-    height: 300px;
-  }
 }
 
+/* HP */
 @media (max-width: 750px) {
   body {
     padding: 14px;
@@ -283,14 +282,6 @@ footer {
     position: relative;
     display: inline-block;
     margin-top: 12px;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-
-  .sub {
-    font-size: 14px;
   }
 
   .lokets {
@@ -340,7 +331,6 @@ footer {
 
 <div class="bottom">
 
-  <!-- SLIDESHOW INFORMASI -->
   <div class="panel slideshow-panel">
     <h2 id="slideTitle">ALUR LAYANAN KUNJUNGAN</h2>
 
@@ -353,7 +343,6 @@ footer {
     </div>
   </div>
 
-  <!-- ANTREAN SAAT INI -->
   <div class="panel current-panel">
     <h2>ANTREAN SAAT INI</h2>
     <div class="current-number" id="currentNumber">—</div>
