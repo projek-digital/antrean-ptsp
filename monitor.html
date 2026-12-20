@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,10 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitor Antrean PTSP</title>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #0b1628;
+  --surface: rgba(14, 29, 54, 0.88);
+  --surface-slide: rgba(8, 24, 48, 0.94);
+  --border: rgba(148, 163, 184, 0.25);
+  --border-gold: rgba(214, 184, 117, 0.72);
+  --gold: #eab308;
+  --gold-soft: #d6b875;
+  --gold-light: #f3d689;
+  --gold-tint: rgba(234, 179, 8, 0.14);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --emerald: #10b981;
+  --emerald-tint: rgba(16, 185, 129, 0.16);
 }
 
 html {
@@ -19,168 +39,243 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding: clamp(10px, 1.5vw, 24px);
-  font-family: Arial, sans-serif;
+  padding: clamp(8px, 1.4vh, 18px) clamp(12px, 1.5vw, 24px);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   background:
-    linear-gradient(rgba(5,19,43,.84),rgba(5,19,43,.90)),
-    url('/background-rutan.webp.png') center center / cover fixed no-repeat;
-  color: white;
+    linear-gradient(rgba(8, 19, 38, 0.88), rgba(8, 19, 38, 0.93)),
+    url('/background-rutan.webp.png') center center / cover fixed no-repeat,
+    var(--bg-deep);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
 }
 
 .container {
   width: 100%;
-  max-width: 1800px;
-  margin: auto;
+  max-width: 1840px;
+  margin: 0 auto;
 }
 
 /* HEADER */
 header {
-  position: relative;
-  text-align: center;
-  min-height: 125px;
-  margin-bottom: clamp(12px,1.5vw,20px);
-  padding: 0 clamp(190px,24vw,350px);
+  display: grid;
+  grid-template-columns: 1.1fr 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 22px);
+  padding: 2px 2px clamp(6px, 1vh, 12px);
+  border-bottom: 1px solid rgba(214, 184, 117, 0.25);
 }
 
 .identity {
-  position: absolute;
-  left: 10px;
-  top: 5px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(8px, 0.9vw, 14px);
   text-align: left;
-  width: clamp(180px,22vw,330px);
+  min-width: 0;
 }
 
-.identity img {
-  width: clamp(42px,4vw,58px);
-  height: clamp(42px,4vw,58px);
-  object-fit: contain;
+.identity-logo {
+  width: clamp(42px, 3.8vw, 60px);
+  height: clamp(42px, 3.8vw, 60px);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 184, 117, 0.45);
+  background: rgba(214, 184, 117, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+
+.identity-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .identity-text {
   display: flex;
   flex-direction: column;
-  color: white;
-  text-shadow: 0 2px 5px rgba(0,0,0,.8);
   min-width: 0;
 }
 
 .identity-text strong {
-  font-size: clamp(10px,1vw,14px);
-  line-height: 1.4;
+  font-size: clamp(10px, min(1vw, 1.85vh), 14px);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.2px;
 }
 
 .identity-text span {
-  color: #f0cc78;
-  font-size: clamp(9px,.85vw,12px);
-  margin-top: 3px;
+  color: var(--gold-soft);
+  font-size: clamp(9px, min(0.85vw, 1.55vh), 12px);
+  font-weight: 600;
+  margin-top: 2px;
 }
 
-h1 {
-  margin: 0 0 5px;
-  font-size: clamp(20px,2.2vw,30px);
-  letter-spacing: 1px;
-  line-height: 1.25;
+.header-center {
+  text-align: center;
+  min-width: 0;
+}
+
+.header-center h1 {
+  margin: 0 0 clamp(4px, 0.7vh, 8px);
+  font-size: clamp(17px, min(2.1vw, 3.6vh), 32px);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.15;
+  color: var(--text);
 }
 
 .sub {
   display: inline-block;
-  color: #101c35;
-  background: linear-gradient(90deg,#d6b875,#f5dc9b,#d6b875);
-  padding: 7px 28px;
-  border-radius: 30px;
-  font-size: clamp(12px,1.25vw,17px);
-  font-weight: bold;
-  letter-spacing: 1px;
+  color: #0b1628;
+  background: linear-gradient(90deg, #d6b875, #f5dc9b, #d6b875);
+  padding: clamp(4px, 0.7vh, 7px) clamp(16px, 2vw, 30px);
+  border-radius: 999px;
+  font-size: clamp(10.5px, min(1.05vw, 1.9vh), 16px);
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(5px, 0.8vh, 8px);
+  min-width: 0;
 }
 
 .clock {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  color: white;
-  background: rgba(4,17,39,.85);
-  border: 1px solid rgba(214,184,117,.65);
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: clamp(10px,1vw,14px);
-  font-weight: bold;
-  text-align: center;
+  display: inline-block;
+  color: var(--text);
+  background: rgba(11, 22, 40, 0.78);
+  border: 1px solid var(--border);
+  padding: clamp(5px, 0.8vh, 9px) clamp(10px, 1vw, 14px);
+  border-radius: 9px;
+  font-size: clamp(10px, min(0.95vw, 1.7vh), 13.5px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-button {
-  display: block;
-  margin: 12px auto 0;
-  background: linear-gradient(135deg,#f5dc9b,#d6b875);
-  color: #101c35;
-  border: 0;
-  padding: 11px 20px;
-  border-radius: 9px;
-  font-weight: bold;
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  background: linear-gradient(135deg, #f3d277 0%, #d9a938 100%);
+  color: #0b1628;
+  border: 1px solid transparent;
+  padding: clamp(4px, 0.65vh, 7px) clamp(10px, 1vw, 14px);
+  border-radius: 999px;
+  font-size: clamp(9.5px, min(0.8vw, 1.5vh), 11.5px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.18s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sound-btn:hover {
+  filter: brightness(1.06);
+}
+
+.sound-btn.is-active {
+  background: var(--emerald-tint);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
 }
 
 /* PANEL LOKET */
 .lokets {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: clamp(10px,1.3vw,20px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 20px);
 }
 
 .card,
 .panel {
-  background: rgba(4,22,49,.94);
-  border: 1.5px solid #d6b875;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid var(--border);
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.28);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .card {
-  padding: clamp(15px,2vw,28px) 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  min-height: clamp(190px,21vw,280px);
-  background: rgba(4,22,49,.72);
-  backdrop-filter: blur(8px);
+  padding: clamp(8px, 1.5vh, 22px) 14px;
+  border-color: rgba(214, 184, 117, 0.36);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card h2,
-.panel h2 {
-  color: #f0cc78;
-  letter-spacing: 1.5px;
-  font-size: clamp(19px,2.1vw,28px);
-  margin: 4px 0 10px;
+.card.is-latest {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.2), 0 12px 30px rgba(234, 179, 8, 0.12);
+  background: rgba(18, 36, 66, 0.92);
+}
+
+.card h2 {
+  color: var(--muted);
+  letter-spacing: 1.6px;
+  font-size: clamp(13px, min(1.5vw, 2.7vh), 24px);
+  font-weight: 800;
+  margin: 0 0 clamp(3px, 0.7vh, 10px);
+}
+
+.card.is-latest h2 {
+  color: var(--gold-light);
 }
 
 .number {
-  font-size: clamp(55px,7.8vw,105px);
-  font-weight: bold;
-  color: #e7c36f;
-  margin: 8px 0;
-  line-height: 1.1;
+  font-size: clamp(38px, min(5.8vw, 10vh), 104px);
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.card.is-latest .number {
+  color: var(--gold-light);
+}
+
+.card.is-empty .number {
+  color: rgba(214, 184, 117, 0.55);
 }
 
 .service {
-  color: #d5deeb;
-  font-size: clamp(13px,1.5vw,20px);
+  color: var(--muted);
+  font-size: clamp(11px, min(1.05vw, 2vh), 17px);
+  font-weight: 500;
+  margin-top: clamp(3px, 0.7vh, 10px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* BAGIAN BAWAH */
 .bottom {
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: clamp(10px,1.3vw,20px);
-  margin-top: 20px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(10px, 1.25vw, 20px);
   align-items: stretch;
-}
-
-.panel {
-  padding: clamp(12px,1.5vw,20px);
-  text-align: center;
-  min-width: 0;
-  min-height: clamp(280px,32vw,450px);
 }
 
 /* SLIDESHOW */
@@ -188,14 +283,17 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  overflow: hidden;
+  justify-content: center;
+  padding: clamp(5px, 0.8vh, 10px);
+  background: var(--surface-slide);
+  border-color: rgba(214, 184, 117, 0.36);
 }
 
-.slideshow-panel h2 {
+.slideshow-panel h2,
+.slide-indicator {
   display: none;
 }
-  
+
 .slideshow-panel img {
   display: block;
   width: 100%;
@@ -203,12 +301,9 @@ button {
   flex: 1;
   min-height: 0;
   min-width: 0;
-  object-fit: fill;
+  object-fit: contain;
   object-position: center;
-}
-
-.slide-indicator {
-  display: none;
+  border-radius: 12px;
 }
 
 /* ANTREAN SAAT INI */
@@ -217,94 +312,78 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: clamp(14px, 2.4vh, 30px) clamp(14px, 1.6vw, 26px);
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, rgba(16, 34, 62, 0.94) 0%, rgba(10, 23, 44, 0.96) 100%);
+  gap: clamp(6px, 1.4vh, 16px);
 }
 
 .current-panel h2 {
+  color: var(--gold-light);
+  letter-spacing: 1.8px;
+  font-size: clamp(14px, min(1.65vw, 3vh), 28px);
+  font-weight: 800;
+  margin: 0;
   width: 100%;
-  margin-bottom: 20px;
 }
 
 .current-number {
-  font-size: clamp(90px,15vw,240px);
-  font-weight: bold;
-  color: #e7c36f;
+  font-size: clamp(54px, min(9.8vw, 22vh), 210px);
+  font-weight: 900;
+  color: var(--gold-light);
   text-align: center;
-  line-height: 1.1;
-  padding: 15px 0;
+  line-height: 0.96;
+  letter-spacing: -2px;
   width: 100%;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, 0.6vh, 8px);
+  min-height: clamp(28px, 4.5vh, 56px);
+}
+
+.current-loket {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(5px, 0.9vh, 10px) clamp(16px, 2vw, 30px);
+  border-radius: 999px;
+  font-size: clamp(13px, min(1.45vw, 2.8vh), 26px);
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: var(--muted);
+}
+
+.current-loket.is-calling {
+  background: var(--gold-tint);
+  border-color: rgba(234, 179, 8, 0.55);
+  color: var(--gold-light);
+}
+
+.current-service {
+  color: var(--muted);
+  font-size: clamp(11px, min(1.05vw, 2vh), 18px);
+  font-weight: 500;
 }
 
 /* FOOTER */
 footer {
   text-align: center;
-  color: #c0cada;
-  font-size: 12px;
-  margin-top: 18px;
-  padding-bottom: 5px;
+  color: rgba(203, 213, 225, 0.8);
+  font-size: clamp(10px, min(0.85vw, 1.6vh), 13px);
+  font-weight: 500;
+  letter-spacing: 0.3px;
 }
 
-/* LAPTOP DAN MONITOR */
-@media (max-width: 1000px) {
-  header {
-    padding: 85px 10px 0;
-  }
-
-  .identity {
-    left: 0;
-    top: 0;
-  }
-
-  .clock {
-    right: 0;
-    top: 5px;
-  }
-}
-
-/* HP */
-@media (max-width: 750px) {
-  body {
-    padding: 14px;
-  }
-
-  header {
-    padding-top: 100px;
-    min-height: 190px;
-  }
-
-  .identity {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .clock {
-    position: relative;
-    display: inline-block;
-    margin-top: 12px;
-  }
-
-  .lokets {
-    grid-template-columns: 1fr;
-  }
-
-  .bottom {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    min-height: 350px;
-  }
-
-  .slideshow-panel img {
-    height: 270px;
-  }
-
-  .current-number {
-    font-size: 75px;
-  }
-}
-
-/* MODE LAYAR PENUH TV */
+/* MODE LAYAR PENUH TV & LAPTOP */
 @media (min-width: 751px) {
   html,
   body {
@@ -315,87 +394,96 @@ footer {
   body {
     height: 100vh;
     overflow: hidden;
-    padding: 1vh 1vw;
   }
 
   .container {
     height: 100%;
     display: grid;
-    grid-template-rows: 18vh 24vh minmax(0, 1fr) 3vh;
-    gap: 1vh;
+    grid-template-rows: auto clamp(125px, 23vh, 260px) minmax(0, 1fr) auto;
+    gap: clamp(8px, 1.3vh, 16px);
   }
 
-  header {
-    min-height: 0;
-    height: 100%;
-    margin-bottom: 0;
-  }
-
-  .lokets {
-    min-height: 0;
-    height: 100%;
-  }
-
-.card {
-  min-height: 0;
-  height: 100%;
-  padding: 10px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.card h2 {
-  font-size: clamp(16px, 1.5vw, 24px);
-  margin: 0 0 6px;
-}
-
-.card .number {
-  font-size: clamp(48px, 6vw, 88px);
-  line-height: 1;
-  margin: 4px 0;
-}
-
-.card .service {
-  font-size: clamp(12px, 1.1vw, 16px);
-}
-
-  .bottom {
-    min-height: 0;
-    height: 100%;
-    margin-top: 0;
-  }
-
+  .lokets,
+  .card,
+  .bottom,
   .panel {
     min-height: 0;
     height: 100%;
   }
+}
 
-  .slideshow-panel {
-    min-height: 0;
+/* TABLET SEMPIT */
+@media (min-width: 751px) and (max-width: 960px) {
+  header {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
   }
 
-  .slideshow-panel h2 {
-    flex-shrink: 0;
+  .header-center {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* HP */
+@media (max-width: 750px) {
+  body {
+    padding: 14px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  header {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-bottom: 12px;
+  }
+
+  .identity {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .header-right {
+    align-items: center;
+  }
+
+  .lokets {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px 14px;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .slideshow-panel {
+    padding: 8px;
   }
 
   .slideshow-panel img {
-    flex: 1;
-    min-height: 0;
     height: auto;
+    max-height: 360px;
     width: 100%;
-    object-fit: contain;
   }
 
-  .slide-indicator {
-    margin-top: 4px;
-    flex-shrink: 0;
+  .current-panel {
+    padding: 24px 16px;
   }
 
-  footer {
-    margin-top: 0;
-    padding-bottom: 0;
+  .current-number {
+    font-size: clamp(64px, 20vw, 100px);
   }
 }
 </style>
@@ -406,25 +494,40 @@ footer {
 
 <header>
   <div class="identity">
-    <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo">
+    <div class="identity-logo">
+      <img src="https://drive.google.com/thumbnail?id=1dfuxf4c-Mo-Emer-L4pAh4jYj_9bN3m-&sz=w500" alt="Logo Kementerian">
+    </div>
     <div class="identity-text">
       <strong>KEMENTERIAN IMIGRASI DAN PEMASYARAKATAN</strong>
       <span>REPUBLIK INDONESIA</span>
     </div>
   </div>
 
-  <h1>PELAYANAN TERPADU SATU PINTU</h1>
-  <div class="sub">RUTAN KELAS I SURAKARTA</div>
-  <div class="clock" id="clock"></div>
-  <button onclick="enableSound()">AKTIFKAN SUARA</button>
+  <div class="header-center">
+    <h1>PELAYANAN TERPADU SATU PINTU</h1>
+    <div class="sub">RUTAN KELAS I SURAKARTA</div>
+  </div>
+
+  <div class="header-right">
+    <div class="clock" id="clock"></div>
+    <button type="button" class="sound-btn" id="soundBtn" onclick="enableSound()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span>AKTIFKAN SUARA</span>
+    </button>
+  </div>
 </header>
 
 <div class="lokets" id="lokets">
-  <div class="card">Memuat data...</div>
+  <div class="card is-empty">
+    <div class="service">Memuat data...</div>
+  </div>
 </div>
 
 <div class="bottom">
-
   <div class="panel slideshow-panel">
     <h2 id="slideTitle">ALUR LAYANAN KUNJUNGAN</h2>
 
@@ -440,8 +543,11 @@ footer {
   <div class="panel current-panel">
     <h2>ANTREAN SAAT INI</h2>
     <div class="current-number" id="currentNumber">—</div>
+    <div class="current-meta">
+      <div class="current-loket" id="currentLoket">Menunggu panggilan</div>
+      <div class="current-service" id="currentService"></div>
+    </div>
   </div>
-
 </div>
 
 <footer>PTSP · Rutan Kelas I Surakarta</footer>
@@ -449,10 +555,20 @@ footer {
 </div>
 
 <script>
+const SOUND_ON_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
 let soundEnabled = false;
 let lastCalls = {};
 let bellAudio;
 let isAnnouncing = false;
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function enableSound() {
   soundEnabled = true;
@@ -472,7 +588,13 @@ function enableSound() {
     }
   };
 
-  bellAudio.play().catch(error => {
+  bellAudio.play().then(() => {
+    const btn = document.getElementById("soundBtn");
+    if (btn) {
+      btn.classList.add("is-active");
+      btn.innerHTML = `${SOUND_ON_ICON}<span>SUARA AKTIF</span>`;
+    }
+  }).catch(error => {
     console.error("Audio gagal:", error);
   });
 }
@@ -502,32 +624,52 @@ async function loadMonitor() {
       throw new Error("Gagal memuat antrean");
     }
 
+    const activeQueues = data.lokets
+      .filter(item => item.antrean && item.antrean.nomor)
+      .map(item => ({
+        ...item.antrean,
+        loket: item.loket
+      }));
+
+    const latestQueue = activeQueues.sort((a, b) => {
+      return Number(String(b.nomor).replace("A-", "")) -
+             Number(String(a.nomor).replace("A-", ""));
+    })[0];
+
     document.getElementById("lokets").innerHTML =
       data.lokets.map(item => {
         const a = item.antrean;
+        const isLatest = latestQueue && latestQueue.loket === item.loket;
+        const classes = ["card"];
+        if (isLatest) classes.push("is-latest");
+        if (!a) classes.push("is-empty");
 
         return `
-          <div class="card">
-            <h2>LOKET ${item.loket}</h2>
-            <div class="number">${a ? a.nomor : "—"}</div>
+          <div class="${classes.join(" ")}">
+            <h2>LOKET ${escapeHtml(item.loket)}</h2>
+            <div class="number">${a ? escapeHtml(a.nomor) : "—"}</div>
             <div class="service">
-              ${a ? a.layanan : "Menunggu panggilan"}
+              ${a ? escapeHtml(a.layanan) : "Menunggu panggilan"}
             </div>
           </div>
         `;
       }).join("");
 
-    const activeQueues = data.lokets
-      .map(item => item.antrean)
-      .filter(a => a !== null);
+    const currentNumberEl = document.getElementById("currentNumber");
+    const currentLoketEl = document.getElementById("currentLoket");
+    const currentServiceEl = document.getElementById("currentService");
 
-    const latestQueue = activeQueues.sort((a, b) => {
-      return Number(b.nomor.replace("A-", "")) -
-             Number(a.nomor.replace("A-", ""));
-    })[0];
-
-    document.getElementById("currentNumber").textContent =
-      latestQueue ? latestQueue.nomor : "—";
+    if (latestQueue) {
+      currentNumberEl.textContent = latestQueue.nomor;
+      currentLoketEl.textContent = "LOKET " + latestQueue.loket;
+      currentLoketEl.classList.add("is-calling");
+      currentServiceEl.textContent = latestQueue.layanan || "";
+    } else {
+      currentNumberEl.textContent = "—";
+      currentLoketEl.textContent = "Menunggu panggilan";
+      currentLoketEl.classList.remove("is-calling");
+      currentServiceEl.textContent = "";
+    }
 
     if (soundEnabled && !isAnnouncing) {
       const newCall = data.lokets.find(item => {
