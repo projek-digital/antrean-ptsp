@@ -51,7 +51,7 @@ button,input{font-family:inherit}
 .tagline{margin:0;font-size:14.5px;font-style:italic;color:#f1f5f9;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 
 /* SISI KANAN: KOTAK LOGIN PUTIH BERSIH */
-.form-side{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px 40px;background:var(--card-white);color:var(--ink)}
+.form-side{position:relative;display:flex;flex-direction:column;justify-content:center;padding:44px 36px;background:var(--card-white);color:var(--ink)}
 .form-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#a16207;margin-bottom:8px}
 .form-header{margin-bottom:24px}
 .form-header h2{margin:0 0 6px;font-size:27px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
@@ -78,7 +78,7 @@ button,input{font-family:inherit}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .btn-secondary{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#ffffff;color:#334155;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,border-color .18s,color .18s}
 .btn-secondary:hover{background:#f8fafc;border-color:#cbd5e1;color:var(--ink)}
-.footer-note{margin:18px 0 0;text-align:center;font-size:11.5px;line-height:1.55;color:#94a3b8}
+.footer-note{margin:18px 0 0;text-align:center;font-size:11px;line-height:1.55;color:#0f172a}
 
 @media(max-width:860px){
   .viewport{padding:16px}
@@ -148,7 +148,7 @@ button,input{font-family:inherit}
       </a>
       <p class="footer-note">
         Akses khusus petugas operator PTSP · Rutan Kelas I Surakarta<br>
-        Dikembangkan oleh Peserta Maganghub Kemnaker Batch 1 Angkatan 2<br>
+        Dikembangkan oleh Peserta Maganghub Kemnaker Batch 1 Angkatan&nbsp;2<br>
         Bagian Pengelola BMN
       </p>
     </section>
@@ -156,4 +156,13 @@ button,input{font-family:inherit}
 </div>
 <script>
 const EYE_OPEN='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-const EYE_CLOSED='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.
+const EYE_CLOSED='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+const uEl=document.getElementById('u'),pEl=document.getElementById('p'),rEl=document.getElementById('r'),btn=document.getElementById('btn'),err=document.getElementById('err'),togglePw=document.getElementById('togglePw'),eyeIcon=document.getElementById('eyeIcon');
+togglePw.addEventListener('click',()=>{const show=pEl.type==='password';pEl.type=show?'text':'password';eyeIcon.innerHTML=show?EYE_CLOSED:EYE_OPEN;});
+async function doLogin(){err.textContent='';const username=uEl.value.trim(),password=pEl.value;if(!username||!password){err.textContent='ID Operator dan kata sandi wajib diisi.';return;}btn.disabled=true;const label=btn.querySelector('span'),prev=label.textContent;label.textContent='Memeriksa...';try{const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password,remember:rEl.checked})});const data=await res.json().catch(()=>({}));if(!res.ok){err.textContent=data.error||('Gagal masuk ('+res.status+').');return;}window.location.href=data.redirect||'/';}catch{err.textContent='Tidak dapat terhubung ke server login.';}finally{btn.disabled=false;label.textContent=prev;}}
+btn.addEventListener('click',doLogin);
+pEl.addEventListener('keydown',(e)=>{if(e.key==='Enter')doLogin();});
+uEl.addEventListener('keydown',(e)=>{if(e.key==='Enter')pEl.focus();});
+</script>
+</body>
+</html>
