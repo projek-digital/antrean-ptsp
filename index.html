@@ -79,28 +79,29 @@ header {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .header-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 10px 24px;
   display: grid;
   grid-template-columns: 1.25fr 1fr 1fr;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .identity {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   min-width: 0;
 }
 
 .identity-logo {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   padding: 4px;
   border-radius: 999px;
   border: 1px solid rgba(214, 184, 117, 0.45);
@@ -118,8 +119,8 @@ header {
 }
 
 .identity-text {
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 11.5px;
+  line-height: 1.35;
   font-weight: 700;
   letter-spacing: 0.25px;
   color: var(--text);
@@ -127,10 +128,10 @@ header {
 
 .identity-text span {
   display: block;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--gold-soft);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .header-title {
@@ -139,14 +140,14 @@ header {
 
 .title-badge {
   display: inline-block;
-  padding: 8px 18px;
+  padding: 6px 16px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: rgba(30, 41, 59, 0.45);
 }
 
 .header-title h1 {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.6px;
   margin: 0;
@@ -157,7 +158,7 @@ header {
 .subtitle {
   margin-top: 2px;
   color: var(--gold-light);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.9px;
 }
@@ -166,7 +167,7 @@ header {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 5px;
 }
 
 .clock {
@@ -174,9 +175,9 @@ header {
   background: rgba(15, 23, 42, 0.65);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -191,7 +192,7 @@ header {
   background: var(--gold-tint);
   border: 1px solid rgba(214, 184, 117, 0.35);
   color: var(--gold-light);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -210,7 +211,11 @@ main {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 22px 24px 28px;
+  padding: 12px 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
 }
 
 /* PANEL BASE */
@@ -226,7 +231,7 @@ main {
 /* INFO PANEL (Collapsible) */
 .info-panel {
   overflow: hidden;
-  margin-bottom: 24px;
+  flex-shrink: 0;
 }
 
 .info-toolbar {
@@ -234,8 +239,8 @@ main {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 18px;
+  gap: 8px;
+  padding: 7px 16px;
   background: rgba(11, 22, 40, 0.45);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
@@ -256,12 +261,12 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border: 1px solid rgba(214, 184, 117, 0.28);
   border-radius: 999px;
   background: rgba(214, 184, 117, 0.08);
   color: var(--gold-light);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   font-style: italic;
 }
@@ -270,12 +275,12 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: 999px;
   background: var(--emerald-tint);
   color: #6ee7b7;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -296,12 +301,12 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   margin-left: auto;
@@ -325,8 +330,8 @@ main {
 .info-body {
   display: flex;
   align-items: stretch;
-  gap: 16px;
-  padding: 16px 18px;
+  gap: 14px;
+  padding: 12px 16px;
 }
 
 .info-panel.is-collapsed .info-body {
@@ -334,14 +339,14 @@ main {
 }
 
 .info-icon {
-  width: 112px;
-  min-width: 112px;
+  width: 100px;
+  min-width: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 10px;
+  gap: 6px;
+  padding: 10px 8px;
   background: rgba(15, 23, 42, 0.45);
   border: 1px solid rgba(214, 184, 117, 0.24);
   border-radius: 12px;
@@ -349,8 +354,8 @@ main {
 }
 
 .info-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: var(--gold-tint);
   display: flex;
@@ -360,7 +365,7 @@ main {
 }
 
 .info-icon strong {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.9px;
   text-align: center;
@@ -372,12 +377,12 @@ main {
   min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .info-card {
   min-width: 0;
-  padding: 14px 16px;
+  padding: 10px 14px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.42);
@@ -388,10 +393,10 @@ main {
   align-items: center;
   gap: 7px;
   color: var(--gold-light);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .info-list {
@@ -399,10 +404,10 @@ main {
   padding-left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
   color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
 .info-list li::marker {
@@ -420,18 +425,18 @@ main {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .heading-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .dashboard-heading h2 {
-  font-size: 17px;
+  font-size: 16px;
   margin: 0;
   font-weight: 800;
   letter-spacing: 0.4px;
@@ -441,9 +446,9 @@ main {
 .loket-count-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
   background: rgba(30, 41, 59, 0.75);
@@ -455,12 +460,12 @@ main {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .action-divider {
   width: 1px;
-  height: 24px;
+  height: 22px;
   background: var(--border-strong);
   margin: 0 2px;
 }
@@ -470,11 +475,11 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   border: 1px solid transparent;
   border-radius: 9px;
-  padding: 9px 14px;
-  font-size: 11.5px;
+  padding: 8px 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.3px;
   cursor: pointer;
@@ -612,7 +617,9 @@ main {
 .lokets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
 }
 
 .loket {
@@ -622,10 +629,11 @@ main {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-height: 0;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -644,6 +652,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .loket-header h3 {
@@ -704,13 +713,17 @@ main {
 
 .loket-center {
   text-align: center;
-  padding: 34px 8px 30px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
 }
 
 .nomor {
-  font-size: 56px;
+  font-size: clamp(44px, 7.5vh, 66px);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.02;
   letter-spacing: -1px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -721,9 +734,9 @@ main {
 }
 
 .layanan {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   min-height: 18px;
 }
@@ -731,13 +744,14 @@ main {
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .actions .btn-next {
   width: 100%;
-  padding: 13px 10px;
-  font-size: 12px;
+  padding: 11px 10px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.45px;
   border-radius: 10px;
@@ -746,11 +760,11 @@ main {
 .actions-secondary {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: 8px;
+  gap: 7px;
 }
 
 .actions-secondary .btn {
-  padding: 9px 6px;
+  padding: 8px 6px;
   font-size: 10.5px;
   border-radius: 8px;
   gap: 4px;
@@ -758,16 +772,16 @@ main {
 
 /* CURRENT QUEUE BANNER */
 .current-panel {
-  margin-top: 22px;
-  padding: 16px 22px;
+  padding: 11px 20px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .current-title {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.9px;
   color: var(--muted);
@@ -778,7 +792,7 @@ main {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
 .ticket {
@@ -786,9 +800,9 @@ main {
   background: var(--gold-tint);
   border: 1px solid rgba(234, 179, 8, 0.48);
   border-radius: 9px;
-  padding: 6px 18px;
+  padding: 4px 16px;
   color: var(--gold-light);
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: 0.4px;
   font-variant-numeric: tabular-nums;
@@ -796,50 +810,61 @@ main {
 
 .ticket-detail {
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .ticket-status {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--gold-tint);
   border: 1px solid rgba(214, 184, 117, 0.35);
   color: var(--gold-light);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
 }
 
 .waiting-empty {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 /* FOOTER */
 footer {
   border-top: 1px solid var(--border);
   background: rgba(8, 16, 30, 0.9);
-  margin-top: 12px;
+  flex-shrink: 0;
 }
 
 .footer-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 9px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .footer-slogan {
   color: var(--text-secondary);
-  font-style: italic;
+  font-style: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* FIT 1 LAYAR DI DESKTOP / LAPTOP */
+@media (min-width: 1025px) {
+  html,
+  body {
+    height: 100vh;
+    overflow: hidden;
+  }
 }
 
 /* RESPONSIVE */
@@ -936,7 +961,7 @@ footer {
   .footer-inner {
     flex-direction: column;
     text-align: center;
-    padding: 14px 16px;
+    padding: 12px 16px;
   }
 }
 </style>
@@ -1141,7 +1166,7 @@ footer {
 <footer>
   <div class="footer-inner">
     <div>PTSP · Rutan Kelas I Surakarta</div>
-    <span class="footer-slogan" style="font-style: normal; text-align: center;">
+    <span class="footer-slogan">
       Dikembangkan oleh Peserta Maganghub Kemnaker Batch 1 Angkatan&nbsp;2<br>
       Bagian Pengelola BMN
     </span>
@@ -1179,10 +1204,8 @@ function toggleInfoPanel() {
   setInfoCollapsed(!panel.classList.contains('is-collapsed'));
 }
 
-// Di layar kecil (HP), panel informasi otomatis diringkas agar loket langsung terlihat
-if (window.innerWidth <= 700) {
-  setInfoCollapsed(true);
-}
+// Otomatis ringkas panel info di awal agar tampilan fit 1 layar tanpa scroll
+setInfoCollapsed(true);
 
 async function api(action, extra = {}) {
   const response = await fetch('/api/antrean', {
