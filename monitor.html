@@ -631,7 +631,7 @@ async function processCallQueue() {
   const next = callQueue.shift();
 
   try {
-    bellAudio.volume = 0.15;
+    bellAudio.volume = 0.30;
     bellAudio.currentTime = 0;
     await bellAudio.play();
 
