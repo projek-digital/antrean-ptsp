@@ -550,7 +550,7 @@ footer {
   </div>
 </div>
 
-<footer>PTSP · Rutan Kelas I Surakarta</footer>
+<footer>PTSP · Rutan Kelas I Surakarta · Dikembangkan oleh Peserta Maganghub Kemnaker Batch 1 Angkatan&nbsp;2 · Bagian Pengelola BMN</footer>
 
 </div>
 
@@ -571,6 +571,10 @@ function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
+function formatNomor(nomor) {
+  return String(nomor).replace(/^A-?/i, "").trim();
+}
+
 function getCallTime(calledAt) {
   const t = new Date(calledAt).getTime();
   return Number.isNaN(t) ? 0 : t;
@@ -580,6 +584,7 @@ function enableSound() {
   soundEnabled = true;
 
   bellAudio = new Audio("/bel-antrean.mp3");
+  bellAudio.volume = 0.15;
   bellAudio.preload = "auto";
 
   bellAudio.onended = function () {
@@ -589,6 +594,8 @@ function enableSound() {
       speechSynthesis.cancel();
       const speech = new SpeechSynthesisUtterance("Suara antrean aktif");
       speech.lang = "id-ID";
+      speech.volume = 1;
+      speech.rate = 0.9;
       speechSynthesis.speak(speech);
     }
   };
@@ -624,6 +631,7 @@ async function processCallQueue() {
   const next = callQueue.shift();
 
   try {
+    bellAudio.volume = 0.15;
     bellAudio.currentTime = 0;
     await bellAudio.play();
 
@@ -633,11 +641,14 @@ async function processCallQueue() {
 
     if ("speechSynthesis" in window) {
       speechSynthesis.cancel();
+      const nomorAngka = formatNomor(next.nomor);
       const speech = new SpeechSynthesisUtterance(
-        "Nomor antrean " + String(next.nomor).replace("-", " ") +
+        "Nomor antrean " + nomorAngka +
         ", silakan ke loket " + next.loket
       );
       speech.lang = "id-ID";
+      speech.volume = 1;
+      speech.rate = 0.9;
 
       await new Promise(resolve => {
         speech.onend = resolve;
@@ -689,7 +700,7 @@ async function loadMonitor() {
         return `
           <div class="${classes.join(" ")}">
             <h2>LOKET ${escapeHtml(item.loket)}</h2>
-            <div class="number">${a ? escapeHtml(a.nomor) : "—"}</div>
+            <div class="number">${a ? escapeHtml(formatNomor(a.nomor)) : "—"}</div>
             <div class="service">
               ${a ? escapeHtml(a.layanan) : "Menunggu panggilan"}
             </div>
@@ -702,7 +713,7 @@ async function loadMonitor() {
     const currentServiceEl = document.getElementById("currentService");
 
     if (latestQueue) {
-      currentNumberEl.textContent = latestQueue.nomor;
+      currentNumberEl.textContent = formatNomor(latestQueue.nomor);
       currentLoketEl.textContent = "LOKET " + latestQueue.loket;
       currentLoketEl.classList.add("is-calling");
       currentServiceEl.textContent = latestQueue.layanan || "";
