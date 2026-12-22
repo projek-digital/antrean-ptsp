@@ -1190,6 +1190,10 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
+function formatNomor(nomor) {
+  return String(nomor).replace(/^A-?/i, '').trim();
+}
+
 function setInfoCollapsed(collapsed) {
   const panel = document.getElementById('infoPanel');
   const btn = document.getElementById('infoToggleBtn');
@@ -1273,7 +1277,7 @@ async function startFromQueue() {
       loket: loketAwal
     });
 
-    showMessage(`Antrean dimulai dari A-${nomorAwal} di Loket ${loketAwal}.`);
+    showMessage(`Antrean dimulai dari nomor ${nomorAwal} di Loket ${loketAwal}.`);
     document.getElementById('startPanel').hidden = true;
     document.getElementById('nomorAwal').value = '';
     loadData();
@@ -1315,7 +1319,7 @@ async function actionQueue(action, loket) {
       setTimeout(() => {
         busyLokets.delete(loket);
         loadData();
-      }, 2000);
+      }, 500);
     } else {
       loadData();
     }
@@ -1369,8 +1373,8 @@ async function loadData() {
       .filter(a => a.nomor);
 
     const latestQueue = activeQueues.sort((a, b) => {
-      return Number(String(b.nomor).replace('A-', '')) -
-             Number(String(a.nomor).replace('A-', ''));
+      return Number(formatNomor(b.nomor)) -
+             Number(formatNomor(a.nomor));
     })[0];
 
     document.getElementById('loketCountBadge').textContent =
@@ -1398,7 +1402,7 @@ async function loadData() {
             </div>
 
             <div class="loket-center">
-              <div class="nomor">${a ? escapeHtml(a.nomor) : '—'}</div>
+              <div class="nomor">${a ? escapeHtml(formatNomor(a.nomor)) : '—'}</div>
               <div class="layanan">
                 ${a ? escapeHtml(a.layanan) : 'Belum ada antrean dipanggil'}
               </div>
@@ -1441,7 +1445,7 @@ async function loadData() {
     document.getElementById('currentQueue').innerHTML =
       latestQueue
         ? `
-          <span class="ticket">${escapeHtml(latestQueue.nomor)}</span>
+          <span class="ticket">${escapeHtml(formatNomor(latestQueue.nomor))}</span>
           <span class="ticket-detail">
             Loket ${escapeHtml(latestQueue.loket)} · ${escapeHtml(latestQueue.layanan)}
           </span>
@@ -1473,7 +1477,7 @@ setInterval(updateClock, 1000);
 window.__authPromise.then((ok) => {
   if (!ok) return;
   loadData();
-  setInterval(loadData, 3000);
+  setInterval(loadData, 1500);
 });
 </script>
 
