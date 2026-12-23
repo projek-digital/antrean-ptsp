@@ -59,6 +59,104 @@ button {
   margin: 0 auto;
 }
 
+/* POP-UP OVERLAY AKTIFKAN SUARA */
+.audio-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 14, 28, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.audio-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.audio-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 46px 32px 32px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(16, 34, 62, 0.96) 0%, rgba(10, 23, 44, 0.98) 100%);
+  border: 2px solid var(--border-gold);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(234, 179, 8, 0.15);
+}
+
+.audio-icon {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1f3a;
+  border: 2px solid var(--border-gold);
+  color: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.audio-card h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--gold-light);
+}
+
+.audio-card .audio-sub {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.audio-card p {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.audio-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f3d277 0%, #d9a938 100%);
+  color: #0b1628;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+  transition: transform 0.15s ease, filter 0.18s ease;
+}
+
+.audio-start-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
 /* HEADER */
 header {
   display: grid;
@@ -490,6 +588,30 @@ footer {
 </head>
 
 <body>
+
+<!-- POP-UP OVERLAY AKTIFKAN SUARA -->
+<div class="audio-overlay" id="audioOverlay" onclick="startMonitor()">
+  <div class="audio-card">
+    <div class="audio-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+    </div>
+    <h2>MONITOR ANTREAN PTSP</h2>
+    <div class="audio-sub">RUTAN KELAS I SURAKARTA</div>
+    <p>Klik di mana saja atau tekan <strong>Enter</strong> untuk mengaktifkan suara &amp; layar penuh</p>
+    <button type="button" class="audio-start-btn" onclick="event.stopPropagation(); startMonitor();">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span>MULAI &amp; AKTIFKAN SUARA</span>
+    </button>
+  </div>
+</div>
+
 <div class="container">
 
 <header>
@@ -580,6 +702,30 @@ function getCallTime(calledAt) {
   return Number.isNaN(t) ? 0 : t;
 }
 
+function startMonitor() {
+  const overlay = document.getElementById("audioOverlay");
+  if (overlay) {
+    overlay.classList.add("is-hidden");
+  }
+  enableSound();
+
+  // Coba otomatis fullscreen saat diklik / tekan Enter
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+// Aktifkan suara & fullscreen cukup dengan tombol Enter atau Spasi
+document.addEventListener("keydown", function (e) {
+  const overlay = document.getElementById("audioOverlay");
+  if (overlay && !overlay.classList.contains("is-hidden")) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      startMonitor();
+    }
+  }
+});
+
 function enableSound() {
   soundEnabled = true;
 
@@ -631,7 +777,7 @@ async function processCallQueue() {
   const next = callQueue.shift();
 
   try {
-    bellAudio.volume = 0.30;
+    bellAudio.volume = 0.15;
     bellAudio.currentTime = 0;
     await bellAudio.play();
 
