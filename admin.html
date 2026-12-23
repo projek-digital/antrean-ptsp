@@ -31,12 +31,13 @@
     }
     #loginBox h2 { color: var(--gold); margin-bottom: 6px; font-size: 20px; }
     #loginBox p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
-    input[type="password"], input[type="date"] {
-      width: 100%; padding: 11px 14px; border-radius: 10px;
+    input[type="password"], input[type="date"], select {
+      padding: 9px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: #081526; color: var(--text);
-      font-size: 14px; outline: none;
+      font-size: 13px; outline: none;
     }
-    input[type="password"]:focus, input[type="date"]:focus { border-color: var(--gold); }
+    input[type="password"] { width: 100%; padding: 11px 14px; font-size: 14px; }
+    input[type="password"]:focus, input[type="date"]:focus, select:focus { border-color: var(--gold); }
 
     .btn {
       padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600;
@@ -59,11 +60,10 @@
     .header h1 { font-size: 20px; color: var(--gold); }
     .header span { font-size: 12px; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .controls input[type="date"] { width: auto; padding: 8px 12px; }
 
     /* Grid cards */
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
 
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
@@ -85,10 +85,43 @@
     .stat-row:last-child { border-bottom: none; }
     .stat-row span:first-child { color: var(--muted); }
 
+    /* Peak Hour Chart */
+    .chart-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 18px;
+    }
+    .chart-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 16px;
+    }
+    .chart-title { font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; }
+    .chart-sub { font-size: 12px; color: var(--muted); }
+    .chart-grid {
+      display: flex; align-items: flex-end; gap: 10px; height: 130px;
+      padding: 8px 4px 0; overflow-x: auto;
+    }
+    .bar-col {
+      flex: 1; min-width: 44px; display: flex; flex-direction: column;
+      align-items: center; height: 100%; justify-content: flex-end; gap: 6px;
+    }
+    .bar-count { font-size: 11px; color: var(--text); font-weight: 600; }
+    .bar-track {
+      width: 100%; max-width: 42px; height: 84px; background: rgba(255,255,255,0.04);
+      border-radius: 8px 8px 4px 4px; display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .bar-fill {
+      width: 100%; background: linear-gradient(to top, #1d4ed8, #60a5fa);
+      border-radius: 6px 6px 0 0; transition: height 0.3s ease;
+    }
+    .bar-fill.peak {
+      background: linear-gradient(to top, #ca8a04, var(--gold));
+    }
+    .bar-label { font-size: 11px; color: var(--muted); }
+
     /* Table */
     .table-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     .table-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .table-wrap { overflow-x: auto; max-height: 560px; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -151,6 +184,15 @@
     <!-- PERFORMA PER LOKET -->
     <div class="grid-3" id="loketCards"></div>
 
+    <!-- GRAFIK JAM SIBUK -->
+    <div class="chart-card">
+      <div class="chart-head">
+        <div class="chart-title">Grafik Jam Sibuk (WIB)</div>
+        <div class="chart-sub" id="peakSummary">Memuat data...</div>
+      </div>
+      <div class="chart-grid" id="peakChart"></div>
+    </div>
+
     <!-- TABEL LOG LENGKAP -->
     <div class="table-card">
       <div class="table-bar">
@@ -159,6 +201,13 @@
           <button class="btn btn-dark" id="f-selesai" onclick="setFilter('Selesai')">Selesai (<span id="c-selesai">0</span>)</button>
           <button class="btn btn-dark" id="f-dilewati" onclick="setFilter('Dilewati')">Dilewati (<span id="c-dilewati">0</span>)</button>
           <button class="btn btn-dark" id="f-fast" onclick="setFilter('fast')">&lt; 30 Detik (<span id="c-fast">0</span>)</button>
+
+          <select id="loketFilter" onchange="renderTable()">
+            <option value="all">Semua Loket</option>
+            <option value="1">Loket 1</option>
+            <option value="2">Loket 2</option>
+            <option value="3">Loket 3</option>
+          </select>
         </div>
         <span style="font-size: 12px; color: var(--muted);" id="rowInfo">Menampilkan 0 baris</span>
       </div>
@@ -201,6 +250,14 @@
         timeZone: "Asia/Jakarta",
         hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
       }).format(new Date(iso));
+    }
+
+    function getHourWIB(iso) {
+      if (!iso) return null;
+      return parseInt(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit", hour12: false
+      }).format(new Date(iso)), 10);
     }
 
     function formatDuration(sec) {
@@ -286,12 +343,53 @@
           </div>
         `).join("");
 
+        renderPeakChart();
         renderTable();
         return true;
       } catch (err) {
         alert("Error: " + err.message);
         return false;
       }
+    }
+
+    function renderPeakChart() {
+      const hourCounts = {};
+      currentRows.forEach(r => {
+        const h = getHourWIB(r.called_at || r.created_at);
+        if (h === null || isNaN(h)) return;
+        hourCounts[h] = (hourCounts[h] || 0) + 1;
+      });
+
+      const hours = Object.keys(hourCounts).map(Number).sort((a, b) => a - b);
+      const chartEl = document.getElementById("peakChart");
+      const summaryEl = document.getElementById("peakSummary");
+
+      if (!hours.length) {
+        chartEl.innerHTML = `<div style="color:var(--muted); font-size:12px; padding:12px 0;">Belum ada data panggilan untuk grafik jam sibuk.</div>`;
+        summaryEl.textContent = "—";
+        return;
+      }
+
+      const maxCount = Math.max(...hours.map(h => hourCounts[h]));
+      const peakHour = hours.find(h => hourCounts[h] === maxCount);
+      const pad = n => String(n).padStart(2, "0");
+
+      summaryEl.innerHTML = `Puncak paling ramai: <strong style="color:var(--gold)">${pad(peakHour)}:00–${pad(peakHour + 1)}:00 (${maxCount} antrean)</strong>`;
+
+      chartEl.innerHTML = hours.map(h => {
+        const count = hourCounts[h];
+        const pct = Math.max(8, Math.round((count / maxCount) * 100));
+        const isPeak = count === maxCount;
+        return `
+          <div class="bar-col">
+            <div class="bar-count">${count}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${isPeak ? 'peak' : ''}" style="height: ${pct}%"></div>
+            </div>
+            <div class="bar-label">${pad(h)}:00</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function setFilter(f) {
@@ -307,10 +405,16 @@
     }
 
     function renderTable() {
+      const loketFilter = document.getElementById("loketFilter").value;
       let filtered = currentRows;
-      if (currentFilter === "Selesai") filtered = currentRows.filter(r => r.status === "Selesai");
-      if (currentFilter === "Dilewati") filtered = currentRows.filter(r => r.status === "Dilewati");
-      if (currentFilter === "fast") filtered = currentRows.filter(r => r.durasi_detik !== null && r.durasi_detik < 30);
+
+      if (currentFilter === "Selesai") filtered = filtered.filter(r => r.status === "Selesai");
+      if (currentFilter === "Dilewati") filtered = filtered.filter(r => r.status === "Dilewati");
+      if (currentFilter === "fast") filtered = filtered.filter(r => r.durasi_detik !== null && r.durasi_detik < 30);
+
+      if (loketFilter !== "all") {
+        filtered = filtered.filter(r => String(r.loket) === loketFilter);
+      }
 
       document.getElementById("rowInfo").textContent = `Menampilkan ${filtered.length} baris`;
 
