@@ -600,7 +600,7 @@ footer {
     </div>
     <h2>MONITOR ANTREAN PTSP</h2>
     <div class="audio-sub">RUTAN KELAS I SURAKARTA</div>
-    <p>Klik di mana saja atau tekan <strong>Enter</strong> untuk mengaktifkan suara &amp; layar penuh</p>
+    <p>Klik di mana saja atau tekan <strong>Enter</strong> untuk mengaktifkan suara antrean</p>
     <button type="button" class="audio-start-btn" onclick="event.stopPropagation(); startMonitor();">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -708,14 +708,9 @@ function startMonitor() {
     overlay.classList.add("is-hidden");
   }
   enableSound();
-
-  // Coba otomatis fullscreen saat diklik / tekan Enter
-  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  }
 }
 
-// Aktifkan suara & fullscreen cukup dengan tombol Enter atau Spasi
+// Aktifkan suara cukup dengan tombol Enter atau Spasi (tanpa auto-fullscreen)
 document.addEventListener("keydown", function (e) {
   const overlay = document.getElementById("audioOverlay");
   if (overlay && !overlay.classList.contains("is-hidden")) {
